@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllDiagrams, getArticleById } from '../../lib/data';
+import { renderDiagramSvg } from '../../lib/diagrams';
+
+const diagrams = getAllDiagrams();
+const groups = Array.from(new Map(diagrams.map((d) => [d.group, d.groupLabel])).entries());
+---
+<BaseLayout
+  title="24 张原创买方决策、客户端分流与维权机制 SVG 图解 | 梯子推荐2027"
+  description="覆盖单GB真实算价公式、自然月与30天滚动差异、TUN三层接管、桌面/移动偷跑拦截、并发IP风控及工单脱敏 24 张 SVG 原理解析图。"
+  canonicalPath="/diagrams/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '问答与图解', href: '/faq/' }, { label: '24张机制图解' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">24 张消费决策与网络排障原理 SVG 图解库</h1>
+    <p class="tj-lead">全站内联矢量 SVG 渲染，无第三方图片脚本阻塞；每张图示直接对应站内深度规划文章。</p>
+  </section>
+
+  {groups.map(([grp, label]) => (
+    <section class="tj-section">
+      <h2 class="tj-section-title" style="margin-bottom:0.85rem;">{label}（6 张）</h2>
+      <div class="tj-grid-2">
+        {diagrams.filter((d) => d.group === grp).map((d) => (
+          <article class="tj-card tj-stack">
+            <div set:html={renderDiagramSvg(d)} />
+            <h3 style="margin:0;font-size:1.02rem;">{d.diagramId} · {d.title}</h3>
+            <p style="margin:0;font-size:0.86rem;color:var(--tj-ink-secondary);">{d.caption}</p>
+            <div class="tj-meta-row" style="margin-top:auto;">
+              {d.relatedArticleIds.map((aid) => {
+                const art = getArticleById(aid);
+                return art ? <a href={art.url} style="font-size:0.82rem;">[{aid}] {art.primaryKeyword}</a> : null;
+              })}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

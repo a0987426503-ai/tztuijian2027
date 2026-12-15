@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDirectoryList from '../../components/ArticleDirectoryList.astro';
+import { getArticlesByRoutePrefix } from '../../lib/data';
+
+const articles = getArticlesByRoutePrefix('/huanqiuti');
+---
+<BaseLayout
+  title="环球梯（#1 首席主推）12 档动态档案与深度专栏（12篇） | 梯子推荐2027"
+  description="全站唯一主推品牌专属专栏：系统拆解环球梯 ¥96/15/19/29/39/52/69/128/备用39/99/299/688 全 12 档价格梯队与待核实边界声明。"
+  canonicalPath="/huanqiuti/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题百科', href: '/topics/' }, { label: '环球梯 (#1 主推专栏)' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">环球梯（第 1 名唯一主推）12 档动态档案专栏（{articles.length} 篇）</h1>
+    <p class="tj-lead">完整涵盖 12 档价格分布与 HQ66 优惠核销说明；其中 ¥15、¥99（与历史 ¥86 随行包冲突）及 8 档缺失精确 GB 配额继续严守 <code>pending_verification</code> 声明。</p>
+  </section>
+  <ArticleDirectoryList articles={articles} />
+</BaseLayout>

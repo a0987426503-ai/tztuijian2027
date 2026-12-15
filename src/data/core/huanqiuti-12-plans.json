@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "TASK-01-B",
+  "brandId": "huanqiuti",
+  "brandName": "环球梯",
+  "rank": 1,
+  "isSpecialFeatured": true,
+  "couponCode": "HQ66",
+  "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+  "auditSummary": {
+    "userScreenshotPriceCount": 12,
+    "userScreenshotPrices": [
+      96,
+      15,
+      19,
+      29,
+      39,
+      52,
+      69,
+      128,
+      39,
+      99,
+      299,
+      688
+    ],
+    "astro7CoreSnapshotPlanCount": 2,
+    "vitepressHistoricalPlanCount": 11,
+    "verifiedOrMatchedInHistoryCount": 10,
+    "unmatchedPriceTiers": [
+      15,
+      99
+    ],
+    "note": "用户截图可辨认12档价格中，有10档可与历史项目(Astro 7 核心2档 + VitePress 11档)对上名称或周期；¥15 与 ¥99 在全部30个历史项目中均未检索到对应环球梯套餐（历史VitePress第2档按量包为随行包¥86），严格标为待核实/冲突，严禁猜测填充。"
+  },
+  "tiers": [
+    {
+      "tierIndex": 1,
+      "brandId": "huanqiuti",
+      "price": 96,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "年付特惠 60GB/月（Astro 7 核心快照）/ 环球学生套餐（VitePress 历史百科）",
+      "planNameStatus": "historical_record_dual_naming",
+      "dataGb": 60,
+      "quotaDisplay": "60GB/月（全年720GB，按月重置）",
+      "quotaStatus": "historical_record",
+      "billingCycle": "year",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "年付（按月重置）",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥96",
+        "2027jichangku.homes/src/data/core/plans.json (id: huanqiuti-annual-60g, price: 96, dataGb: 60, period: year, dataPeriod: monthly_reset)",
+        "2027tiziku.blog/src/data/core/plans.json & jichangtu2027.top/src/data/core/plans.json",
+        "jichangdaquan.click/docs/data/brands.ts & tizidaquan.mom/docs/data/providers.ts (名称: 环球学生套餐)"
+      ],
+      "conflictsAndPending": "同一 ¥96 年付档在不同代历史项目中存在两套名称表述（年付特惠 60GB/月 vs 环球学生套餐），需在官网确认当前在售命名是否一致。"
+    },
+    {
+      "tierIndex": 2,
+      "brandId": "huanqiuti",
+      "price": 15,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": null,
+      "planNameStatus": "pending_verification",
+      "dataGb": null,
+      "quotaDisplay": "待核实",
+      "quotaStatus": "pending_verification",
+      "billingCycle": null,
+      "dataPeriod": null,
+      "billingCycleDisplay": "待核实",
+      "billingCycleStatus": "pending_verification",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥15（全部 30 个历史项目中均无环球梯 ¥15 套餐记录）"
+      ],
+      "conflictsAndPending": "历史数据完全缺失该价位。依据规则禁止仅凭价格猜测套餐名称、流量与周期，全部字段标记为待人工核实。"
+    },
+    {
+      "tierIndex": 3,
+      "brandId": "huanqiuti",
+      "price": 19,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "环球轻享（VitePress 历史百科）/ 月付 120GB（Astro 7 核心快照）",
+      "planNameStatus": "historical_record_dual_naming",
+      "dataGb": 120,
+      "quotaDisplay": "120GB/月（锁定 JSON 记录；注：TK-002 文章正文曾提 110GB，存在冲突）",
+      "quotaStatus": "conflicting",
+      "billingCycle": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付（按月重置）",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥19",
+        "2027jichangku.homes/src/data/core/plans.json (id: huanqiuti-monthly-120g, price: 19, dataGb: 120, period: month)",
+        "jichangdaquan.click/docs/data/brands.ts & tizidaquan.mom/docs/data/providers.ts (名称: 环球轻享)",
+        "2027tiziku.blog/src/data/articles/batch-01.ts (TK-002 正文口头提及 轻享 ¥19/110GB)"
+      ],
+      "conflictsAndPending": "流量存在 120GB（所有 Astro 7 核心 JSON 一致记录）与 110GB（2027tiziku.blog 文章 TK-002 正文）冲突，须以官网实盘核实为准。"
+    },
+    {
+      "tierIndex": 4,
+      "brandId": "huanqiuti",
+      "price": 29,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "环球畅享",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（历史仅见“标准月付/日常月付配额”定性描述，无结构化GB数值）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥29",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts, jichangfei.top/docs/profiles/huanqiuti.md, jichangtu.vip/docs/data/affiliates.ts"
+      ],
+      "conflictsAndPending": "名称与月付周期来自 VitePress 历史档案；精确流量 GB 数未在任何结构化数据中记录，标为待核实。"
+    },
+    {
+      "tierIndex": 5,
+      "brandId": "huanqiuti",
+      "price": 39,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "环球畅游",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（VitePress 无精确数值；2027tiziku TK-002 非结构化正文曾提 280GB，未经结构化核验）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥39（第1处）",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts",
+        "2027tiziku.blog/src/data/articles/batch-01.ts (TK-002 正文)"
+      ],
+      "conflictsAndPending": "精确流量 GB 数缺乏结构化主库依据（正文提及 280GB 需官网核实），标为待核实。"
+    },
+    {
+      "tierIndex": 6,
+      "brandId": "huanqiuti",
+      "price": 52,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "环球进阶",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（历史仅见“高配/月付进阶档”描述，无结构化GB数值）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥52",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts, jichangfei.top/docs/profiles/huanqiuti.md"
+      ],
+      "conflictsAndPending": "精确流量 GB 数未见于历史结构化数据，标为待核实。"
+    },
+    {
+      "tierIndex": 7,
+      "brandId": "huanqiuti",
+      "price": 69,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "环球尊享",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（VitePress 无精确数值；2027tiziku TK-002 正文曾提 600GB，未经结构化核验）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥69",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts",
+        "2027tiziku.blog/src/data/articles/batch-01.ts (TK-002 正文)"
+      ],
+      "conflictsAndPending": "精确流量 GB 数缺乏结构化主库依据（正文提及 600GB 需官网核实），标为待核实。"
+    },
+    {
+      "tierIndex": 8,
+      "brandId": "huanqiuti",
+      "price": 128,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "环球极客",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（VitePress 无精确数值；2027tiziku TK-002 正文曾提 1200GB，未经结构化核验）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥128",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts",
+        "2027tiziku.blog/src/data/articles/batch-01.ts (TK-002 正文)"
+      ],
+      "conflictsAndPending": "精确流量 GB 数缺乏结构化主库依据（正文提及 1200GB 需官网核实），标为待核实。"
+    },
+    {
+      "tierIndex": 9,
+      "brandId": "huanqiuti",
+      "price": 39,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "备用包",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（历史标注“一次性备用流量包/按量不限时”，无精确GB数值）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "one_time",
+      "dataPeriod": "lifetime_quota",
+      "billingCycleDisplay": "一次性按量/不限时备用包",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥39（第2处）",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts, jichangfei.top/docs/profiles/huanqiuti.md"
+      ],
+      "conflictsAndPending": "历史档案确认 ¥39（第2处）为按量备用包，但精确流量额度未记录，标为待核实。"
+    },
+    {
+      "tierIndex": 10,
+      "brandId": "huanqiuti",
+      "price": 99,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": null,
+      "planNameStatus": "pending_verification",
+      "dataGb": null,
+      "quotaDisplay": "待核实",
+      "quotaStatus": "pending_verification",
+      "billingCycle": null,
+      "dataPeriod": null,
+      "billingCycleDisplay": "待核实",
+      "billingCycleStatus": "pending_verification",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥99",
+        "冲突对照：jichangdaquan.click & tizidaquan.mom 等 5 个 VitePress 历史站点在 ¥39 备用包与 ¥299 灵活包之间记录的为「随行包 ¥86.00」（按量包）"
+      ],
+      "conflictsAndPending": "存在明显价格冲突：用户截图为 ¥99，历史 VitePress 档案为 ¥86（随行包），且全部历史库无环球梯 ¥99 记录。不能凭空推断 ¥99 是否为随行包调价，套餐名称/流量/周期全部标为待核实与冲突。"
+    },
+    {
+      "tierIndex": 11,
+      "brandId": "huanqiuti",
+      "price": 299,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "灵活包",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（历史标注“大额按量包/不限时”，无精确GB数值）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "one_time",
+      "dataPeriod": "lifetime_quota",
+      "billingCycleDisplay": "一次性按量/不限时",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥299",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts, jichangfei.top/docs/profiles/huanqiuti.md"
+      ],
+      "conflictsAndPending": "名称与按量周期来自 VitePress 历史档案；精确流量 GB 数未记录，标为待核实。"
+    },
+    {
+      "tierIndex": 12,
+      "brandId": "huanqiuti",
+      "price": 688,
+      "currency": "CNY",
+      "priceSourceClassification": "user_provided",
+      "planName": "海量包",
+      "planNameStatus": "historical_record",
+      "dataGb": null,
+      "quotaDisplay": "待核实（历史标注“超大额按量包/不限时”，无精确GB数值）",
+      "quotaStatus": "pending_verification",
+      "billingCycle": "one_time",
+      "dataPeriod": "lifetime_quota",
+      "billingCycleDisplay": "一次性按量/不限时",
+      "billingCycleStatus": "historical_record",
+      "evidenceSources": [
+        "用户提供环球梯官网截图价格 ¥688",
+        "jichangdaquan.click/docs/data/brands.ts, tizidaquan.mom/docs/data/providers.ts, jichangfei.top/docs/profiles/huanqiuti.md"
+      ],
+      "conflictsAndPending": "名称与按量周期来自 VitePress 历史档案；精确流量 GB 数未记录，标为待核实。"
+    }
+  ]
+}

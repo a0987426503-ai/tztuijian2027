@@ -1,0 +1,56 @@
+---
+import type { Plan } from '../lib/schemas';
+import { formatPeriodLabel, formatCycleLabel } from '../lib/data';
+
+interface Props {
+  plans: Plan[];
+  caption?: string;
+}
+
+const { plans, caption = '套餐结构化快照清单' } = Astro.props;
+---
+<div class="tj-table-wrap">
+  <table class="tj-table">
+    <caption class="tj-sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <th>套餐名称</th>
+        <th>标价</th>
+        <th>配额 (GB)</th>
+        <th>周期与清零机制</th>
+        <th>约单GB成本</th>
+        <th>口径状态</th>
+      </tr>
+    </thead>
+    <tbody>
+      {plans.map((pl) => {
+        const effectiveGb = pl.dataPeriod === 'monthly_reset' && pl.billingCycle === 'year' && pl.dataGb
+          ? pl.dataGb * 12
+          : pl.dataGb;
+        const unitCost = effectiveGb && effectiveGb > 0 ? (pl.price / effectiveGb).toFixed(2) : null;
+        return (
+          <tr>
+            <td>
+              <strong>{pl.planName}</strong>
+              {pl.note && <div style="font-size:0.78rem;color:var(--tj-ink-muted);">{pl.note}</div>}
+            </td>
+            <td class="tj-num"><strong>¥{pl.price}</strong></td>
+            <td class="tj-num">{pl.dataGb !== null ? `${pl.dataGb} GB` : '待核实'}</td>
+            <td>
+              <span>{formatCycleLabel(pl.billingCycle)} · </span>
+              {pl.dataPeriod === 'annual_total' ? (
+                <span class="tj-badge tj-badge-danger">{formatPeriodLabel(pl.dataPeriod)}</span>
+              ) : (
+                <span class="tj-badge tj-badge-neutral">{formatPeriodLabel(pl.dataPeriod)}</span>
+              )}
+            </td>
+            <td class="tj-num">{unitCost ? `¥${unitCost}/GB` : '—'}</td>
+            <td>
+              <span class="tj-badge tj-badge-neutral">核心快照</span>
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

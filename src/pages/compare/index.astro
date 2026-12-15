@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProviders, getAllArticles } from '../../lib/data';
+
+const providers = getProviders();
+const comparisonArticles = getAllArticles().filter(
+  (a) => a.orderIndex >= 76 && a.orderIndex <= 85 || a.articleId === 'TJ-028' || a.articleId === 'TJ-033' || a.articleId === 'TJ-004'
+);
+---
+<BaseLayout
+  title="2027 核心机场双边套餐对比工作台 | 梯子推荐2027"
+  description="选择核心 20 家中的任意两家服务商进行排位、起步价、优惠码与套餐明细并排比选，含 12 篇高频跨品牌PK指南。"
+  canonicalPath="/compare/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '服务商库', href: '/providers/' }, { label: '套餐对比工作台' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">20 家服务商并排对比工作台</h1>
+    <p class="tj-lead">实时对比任意两家公开快照参数、计费周期与优惠信息（严守第 1 名与第 7 名既定排位，绝不修改原数据）。</p>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-card tj-stack">
+      <div class="tj-grid-2">
+        <div>
+          <label for="cmp-left" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">选择对比左侧（品牌 A）</label>
+          <select id="cmp-left" class="tj-select">
+            {providers.map((p, idx) => (
+              <option value={p.brandId} selected={idx === 0}>#{p.rank} {p.brandName} (¥{p.minMonthlyPrice}起)</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="cmp-right" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">选择对比右侧（品牌 B）</label>
+          <select id="cmp-right" class="tj-select">
+            {providers.map((p, idx) => (
+              <option value={p.brandId} selected={idx === 1}>#{p.rank} {p.brandName} (¥{p.minMonthlyPrice}起)</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div id="cmp-result" class="tj-grid-2" style="margin-top:0.5rem;"></div>
+    </div>
+  </section>
+
+  <section class="tj-section">
+    <h2 class="tj-section-title" style="margin-bottom:0.85rem;">站内专项双雄与多方横评规划指南（{comparisonArticles.length} 篇）</h2>
+    <div class="tj-grid-2">
+      {comparisonArticles.map((art) => (
+        <article class="tj-card tj-stack">
+          <div class="tj-meta-row">
+            <span class="tj-mono" style="font-size:0.78rem;color:var(--tj-ink-muted);">{art.articleId}</span>
+            <span class="tj-badge tj-badge-primary">主词：{art.primaryKeyword}</span>
+          </div>
+          <h3 style="margin:0;font-size:1.02rem;"><a href={art.url}>{art.title}</a></h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--tj-ink-secondary);">{art.userNeed}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script id="tj-compare-data" type="application/json" set:html={JSON.stringify(providers)} />
+  <script is:inline>
+    (function () {
+      var raw = document.getElementById('tj-compare-data');
+      var leftSel = document.getElementById('cmp-left');
+      var rightSel = document.getElementById('cmp-right');
+      var out = document.getElementById('cmp-result');
+      if (!raw || !leftSel || !rightSel || !out) return;
+      var list = JSON.parse(raw.textContent || '[]');
+      var byId = {};
+      list.forEach(function (p) { byId[p.brandId] = p; });
+
+      function buildCard(p) {
+        var wrap = document.createElement('div');
+        wrap.className = 'tj-card tj-stack';
+        wrap.style.background = 'var(--tj-bg-canvas)';
+
+        var h = document.createElement('h3');
+        h.style.margin = '0';
+        h.textContent = '#' + p.rank + ' ' + p.brandName;
+        wrap.appendChild(h);
+
+        var meta = document.createElement('div');
+        meta.style.fontSize = '0.88rem';
+        meta.style.color = 'var(--tj-ink-secondary)';
+        meta.textContent = '线路：' + p.lineTypeRaw + ' · 协议：' + p.protocols.join('/') + ' · 月付门槛：¥' + p.minMonthlyPrice + ' · 优惠码：' + (p.couponCode || '无码直购');
+        wrap.appendChild(meta);
+
+        var ul = document.createElement('ul');
+        ul.style.margin = '0';
+        ul.style.paddingLeft = '1.15rem';
+        ul.style.fontSize = '0.88rem';
+        p.plans.forEach(function (pl) {
+          var li = document.createElement('li');
+          li.textContent = pl.planName + ' — ¥' + pl.price + ' / ' + (pl.dataGb !== null ? pl.dataGb + 'GB' : '待核实') + ' (' + pl.billingCycle + ')';
+          ul.appendChild(li);
+        });
+        wrap.appendChild(ul);
+
+        if (p.affiliateStatus === 'temporarily_paused_tls_error') {
+          var pauseBtn = document.createElement('button');
+          pauseBtn.type = 'button';
+          pauseBtn.className = 'tj-btn tj-btn-outline';
+          pauseBtn.disabled = true;
+          pauseBtn.setAttribute('aria-disabled', 'true');
+          pauseBtn.setAttribute('data-aff-paused', 'true');
+          pauseBtn.style.cssText = 'opacity:0.78;cursor:not-allowed;white-space:normal;text-align:left;line-height:1.35;font-size:0.82rem;';
+          pauseBtn.textContent = '推广入口暂时暂停，官方链接安全性及推广归因仍待核实。';
+          wrap.appendChild(pauseBtn);
+        }
+
+        var link = document.createElement('a');
+        link.href = '/providers/' + p.brandId + '/';
+        link.className = 'tj-btn tj-btn-outline';
+        link.textContent = '查看 ' + p.brandName + ' 完整核查档';
+        wrap.appendChild(link);
+        return wrap;
+      }
+
+      function render() {
+        var l = byId[leftSel.value] || list[0];
+        var r = byId[rightSel.value] || list[1];
+        out.textContent = '';
+        if (l) out.appendChild(buildCard(l));
+        if (r) out.appendChild(buildCard(r));
+      }
+
+      leftSel.addEventListener('change', render);
+      rightSel.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</BaseLayout>

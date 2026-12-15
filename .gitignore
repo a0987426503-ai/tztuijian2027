@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Internal QA, audit logs, screenshots & historical manifests (local only)
+planning/
+
+# Local offline preview files
+preview.html
+preview-local.cmd
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

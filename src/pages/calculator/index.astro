@@ -1,0 +1,269 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProviders, formatPeriodLabel } from '../../lib/data';
+
+const providers = getProviders();
+const samplePlans = providers.flatMap((p) =>
+  p.plans.map((pl) => ({
+    label: `#${p.rank} ${p.brandName} · ${pl.planName} (¥${pl.price})`,
+    brandId: p.brandId,
+    rank: p.rank,
+    brandName: p.brandName,
+    planName: pl.planName,
+    price: pl.price,
+    gb: pl.dataGb ?? 100,
+    period: pl.dataPeriod,
+    cycle: pl.billingCycle,
+    couponCode: p.couponCode,
+    couponVerificationStatus: p.couponVerificationStatus,
+    sourceStatus: pl.sourceStatus,
+    verifiedAt: pl.verifiedAt,
+    isSpecialFeatured: p.isSpecialFeatured,
+    isAffPaused: p.affiliateStatus === 'temporarily_paused_tls_error',
+    isConflict19: p.brandId === 'huanqiuti' && pl.price === 19
+  }))
+);
+---
+<BaseLayout
+  title="单GB真实成本与月年付盈亏算价器 | 梯子推荐2027"
+  description="纳入节点倍率、月末清零实际利用率与优惠折扣，即时算清机场套餐真实每GB成本以及连续几个月回本临界点。"
+  canonicalPath="/calculator/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '算价与优惠', href: '/deals/' }, { label: '单GB算价器' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">单 GB 真实有效成本与月年付盈亏测算器</h1>
+    <p class="tj-lead">
+      标称单价不等于真实支出。输入拟选套餐价格、可用额度、节点平均倍率与你的每月真实利用率，本地即时推算“有效单 GB 成本”。
+    </p>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-grid-2">
+      <div class="tj-card tj-stack">
+        <h2 style="margin:0;font-size:1.12rem;">一、快捷导入核心 20 家套餐或手工输入</h2>
+
+        <div>
+          <label for="calc-preset" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">从核心快照选择参照套餐（可选）</label>
+          <select id="calc-preset" class="tj-select">
+            <option value="">-- 手动填写自定义数值 --</option>
+            {samplePlans.map((sp) => (
+              <option value={JSON.stringify(sp)}>
+                {sp.label} ({formatPeriodLabel(sp.period)})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="tj-grid-2">
+          <div>
+            <label for="calc-price" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">实际支付价格 (¥)</label>
+            <input id="calc-price" class="tj-input tj-num" type="number" min="1" step="0.5" value="19" />
+          </div>
+          <div>
+            <label for="calc-gb" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">当期标称流量 (GB)</label>
+            <input id="calc-gb" class="tj-input tj-num" type="number" min="1" step="1" value="120" />
+          </div>
+          <div>
+            <label for="calc-mult" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">节点平均倍率 (如 1x / 2x)</label>
+            <input id="calc-mult" class="tj-input tj-num" type="number" min="0.1" max="10" step="0.1" value="1.0" />
+          </div>
+          <div>
+            <label for="calc-util" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">实际利用率 (%) <span style="font-weight:400;color:var(--tj-ink-muted);">防浪费系数</span></label>
+            <input id="calc-util" class="tj-input tj-num" type="number" min="5" max="100" step="5" value="65" />
+          </div>
+        </div>
+      </div>
+
+      <div class="tj-card tj-stack" style="background:var(--tj-bg-subtle);">
+        <h2 style="margin:0;font-size:1.12rem;">二、买方真实成本测算输出</h2>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;">
+          <div style="background:var(--tj-bg-surface);padding:0.9rem;border-radius:var(--tj-radius-sm);">
+            <div style="font-size:0.78rem;color:var(--tj-ink-muted);">标称表面单 GB</div>
+            <div id="out-nominal" class="tj-num" style="font-size:1.4rem;font-weight:700;color:var(--tj-ink-secondary);">¥0.16 / GB</div>
+          </div>
+          <div style="background:var(--tj-bg-surface);padding:0.9rem;border-radius:var(--tj-radius-sm);border:1.5px solid var(--tj-accent-primary);">
+            <div style="font-size:0.78rem;color:var(--tj-accent-primary);font-weight:600;">有效真实单 GB</div>
+            <div id="out-real" class="tj-num" style="font-size:1.4rem;font-weight:700;color:var(--tj-accent-primary);">¥0.24 / GB</div>
+          </div>
+        </div>
+
+        <div style="background:var(--tj-bg-surface);padding:0.9rem;border-radius:var(--tj-radius-sm);">
+          <div style="font-size:0.78rem;color:var(--tj-ink-muted);">扣除倍率与月末废弃后真正可用流量</div>
+          <div id="out-usable" class="tj-num" style="font-size:1.15rem;font-weight:700;">78.0 GB</div>
+        </div>
+
+        <div class="tj-disclosure-box" style="margin:0;background:var(--tj-bg-surface);">
+          <strong>周期提示：</strong>
+          <span id="out-advice">若选年付（按月重置），建议先以月付连续跑通至少 3 周后再评估回本临界月数。</span>
+        </div>
+
+        <div id="tj-calc-brand-panel" class="tj-card tj-stack" style="background:var(--tj-bg-surface);padding:0.9rem;gap:0.55rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <strong id="calc-brand-heading" style="font-size:0.95rem;">尚未选定具体服务商套餐（手工自定义模式）</strong>
+            <span id="calc-brand-badge" class="tj-badge tj-badge-neutral">20 家支持</span>
+          </div>
+          <div id="calc-brand-meta" style="font-size:0.84rem;color:var(--tj-ink-secondary);line-height:1.5;">
+            可在左侧下拉框任选 20 家服务商 63 档快照套餐，此处将实时关联显示对应品牌档案、核实状态与含商业披露的购买入口（如无法确认实时价，请以结账页实时显示为准）。
+          </div>
+          <div id="calc-brand-result-echo" class="tj-num" style="font-size:0.84rem;color:var(--tj-ink-primary);font-weight:600;"></div>
+          <div id="calc-brand-actions" class="tj-btn-row" style="display:none;">
+            <a id="calc-brand-detail-link" class="tj-btn tj-btn-outline" href="/providers/">查看品牌详情档案</a>
+            <a id="calc-aff-link" class="tj-btn tj-btn-primary" href="/rankings/" rel="nofollow sponsored noopener">前往购买入口（含披露）↗</a>
+            <button id="calc-aff-paused-btn" type="button" class="tj-btn tj-btn-outline" disabled aria-disabled="true" data-aff-paused="true" style="display:none;opacity:0.78;cursor:not-allowed;white-space:normal;text-align:left;line-height:1.35;font-size:0.82rem;">
+              推广入口暂时暂停，官方链接安全性及推广归因仍待核实。
+            </button>
+          </div>
+          <div id="calc-fallback-actions" class="tj-btn-row">
+            <a class="tj-btn tj-btn-outline" href="/rankings/">浏览 20 家排名榜</a>
+            <a class="tj-btn tj-btn-outline" href="/providers/">服务商档案库</a>
+          </div>
+          <div id="calc-aff-disclosure" style="font-size:0.76rem;color:var(--tj-ink-muted);line-height:1.45;">
+            商业合作披露：点击品牌购买入口将先经透明推广披露页（<code>/go/&#123;brandId&#125;/</code>），站内排序顺位（#1 环球梯主推、#7 闪跃及各家顺位）与算价公式均不因推广佣金改变。
+          </div>
+        </div>
+
+        <div class="tj-btn-row">
+          <a class="tj-btn tj-btn-outline" href="/decisions/real-cost-per-gb-calculation-formula-2027/">阅读公式原理详文</a>
+          <a class="tj-btn tj-btn-outline" href="/decisions/monthly-vs-annual-breakeven-point-analysis/">月年付盈亏测算文</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var preset = document.getElementById('calc-preset');
+      var priceEl = document.getElementById('calc-price');
+      var gbEl = document.getElementById('calc-gb');
+      var multEl = document.getElementById('calc-mult');
+      var utilEl = document.getElementById('calc-util');
+      var outNominal = document.getElementById('out-nominal');
+      var outReal = document.getElementById('out-real');
+      var outUsable = document.getElementById('out-usable');
+      var outAdvice = document.getElementById('out-advice');
+      var brandHeading = document.getElementById('calc-brand-heading');
+      var brandBadge = document.getElementById('calc-brand-badge');
+      var brandMeta = document.getElementById('calc-brand-meta');
+      var brandEcho = document.getElementById('calc-brand-result-echo');
+      var brandActions = document.getElementById('calc-brand-actions');
+      var fallbackActions = document.getElementById('calc-fallback-actions');
+      var detailLink = document.getElementById('calc-brand-detail-link');
+      var affLink = document.getElementById('calc-aff-link');
+      var affPausedBtn = document.getElementById('calc-aff-paused-btn');
+      var selectedPlan = null;
+
+      function formatCycleZh(c) {
+        if (c === 'month') return '月付';
+        if (c === 'year') return '年付';
+        if (c === 'one_time') return '一次性不限时';
+        return '待核实周期';
+      }
+
+      function renderBrandCta(nominal, real, usable) {
+        if (!selectedPlan) {
+          if (brandHeading) brandHeading.textContent = '尚未选定具体服务商套餐（手工自定义模式）';
+          if (brandBadge) {
+            brandBadge.className = 'tj-badge tj-badge-neutral';
+            brandBadge.textContent = '20 家支持';
+          }
+          if (brandMeta) {
+            brandMeta.textContent = '可在左侧下拉框任选 20 家服务商 63 档快照套餐，此处将实时关联显示对应品牌档案、核实状态与含商业披露的购买入口（如无法确认实时价，请以结账页实时显示为准）。';
+          }
+          if (brandEcho) brandEcho.textContent = '';
+          if (affPausedBtn) affPausedBtn.style.display = 'none';
+          if (brandActions) brandActions.style.display = 'none';
+          if (fallbackActions) fallbackActions.style.display = '';
+          return;
+        }
+
+        if (brandHeading) {
+          brandHeading.textContent = '#' + selectedPlan.rank + ' ' + selectedPlan.brandName + ' · ' + selectedPlan.planName;
+        }
+        if (brandBadge) {
+          if (selectedPlan.isSpecialFeatured && selectedPlan.brandId === 'huanqiuti') {
+            brandBadge.className = 'tj-badge';
+            brandBadge.style.background = 'var(--tj-accent-featured-soft)';
+            brandBadge.style.color = 'var(--tj-accent-featured)';
+            brandBadge.textContent = '第 1 名 · 全站唯一主推';
+          } else {
+            brandBadge.className = 'tj-badge tj-badge-neutral';
+            brandBadge.removeAttribute('style');
+            brandBadge.textContent = '第 ' + selectedPlan.rank + ' 名 · 标准档案';
+          }
+        }
+        if (brandMeta) {
+          var couponStr = selectedPlan.couponCode ? ('优惠码 ' + selectedPlan.couponCode + '（结算页核对）') : '无优惠码 · 直接定价';
+          var conflictStr = selectedPlan.isConflict19 ? ' | 注：历史 JSON 为 120GB，旧文曾提 110GB，需以官网实时核实为准。' : '';
+          var verDate = selectedPlan.verifiedAt ? (' @ ' + selectedPlan.verifiedAt) : '';
+          brandMeta.textContent = '快照标价 ¥' + selectedPlan.price + '（' + formatCycleZh(selectedPlan.cycle) + '）· ' + couponStr + ' · 核实状态：' + selectedPlan.sourceStatus + verDate + '（无法确认实时价时请以官网结算页实时显示为准）' + conflictStr;
+        }
+        if (brandEcho) {
+          brandEcho.textContent = '本次测算结果：标称 ¥' + nominal.toFixed(2) + '/GB → 有效真实 ¥' + real.toFixed(2) + '/GB（可用 ' + usable.toFixed(1) + ' GB）';
+        }
+        if (detailLink) {
+          detailLink.href = '/providers/' + selectedPlan.brandId + '/';
+          detailLink.textContent = '查看 ' + selectedPlan.brandName + ' 品牌详情';
+        }
+        if (affLink) {
+          if (selectedPlan.isAffPaused) {
+            affLink.style.display = 'none';
+            affLink.removeAttribute('href');
+            if (affPausedBtn) affPausedBtn.style.display = '';
+          } else {
+            affLink.style.display = '';
+            affLink.href = '/go/' + selectedPlan.brandId + '/';
+            affLink.className = (selectedPlan.isSpecialFeatured && selectedPlan.brandId === 'huanqiuti') ? 'tj-btn tj-btn-featured' : 'tj-btn tj-btn-primary';
+            affLink.textContent = '前往 ' + selectedPlan.brandName + ' 购买入口（含推广披露）↗';
+            if (affPausedBtn) affPausedBtn.style.display = 'none';
+          }
+        }
+        if (brandActions) brandActions.style.display = '';
+        if (fallbackActions) fallbackActions.style.display = 'none';
+      }
+
+      function update() {
+        var price = Math.max(0.1, Number(priceEl.value) || 0);
+        var gb = Math.max(1, Number(gbEl.value) || 1);
+        var mult = Math.max(0.1, Number(multEl.value) || 1);
+        var util = Math.min(100, Math.max(5, Number(utilEl.value) || 100)) / 100;
+
+        var nominal = price / gb;
+        var usable = (gb / mult) * util;
+        var real = price / Math.max(0.1, usable);
+
+        outNominal.textContent = '¥' + nominal.toFixed(2) + ' / GB';
+        outReal.textContent = '¥' + real.toFixed(2) + ' / GB';
+        outUsable.textContent = usable.toFixed(1) + ' GB';
+        if (util < 0.35) {
+          outAdvice.textContent = '当前预估利用率低于 35%，说明存在明显大套餐浪费，建议下调档位或换更低门槛月付。';
+        } else {
+          outAdvice.textContent = '建议连续 14 天观察客户端本地面板实耗并除以 0.7（预留协议波动开销）做精准对档。';
+        }
+        renderBrandCta(nominal, real, usable);
+      }
+
+      if (preset) {
+        preset.addEventListener('change', function () {
+          if (!preset.value) {
+            selectedPlan = null;
+            update();
+            return;
+          }
+          try {
+            var item = JSON.parse(preset.value);
+            selectedPlan = item;
+            priceEl.value = item.price;
+            gbEl.value = item.period === 'monthly_reset' && item.cycle === 'year' ? item.gb * 12 : item.gb;
+            update();
+          } catch (e) {}
+        });
+      }
+
+      [priceEl, gbEl, multEl, utilEl].forEach(function (el) {
+        if (el) el.addEventListener('input', update);
+      });
+      update();
+    })();
+  </script>
+</BaseLayout>

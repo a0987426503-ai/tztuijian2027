@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDirectoryList from '../../components/ArticleDirectoryList.astro';
+import { getArticlesByRoutePrefix } from '../../lib/data';
+
+const articles = getArticlesByRoutePrefix('/decisions');
+---
+<BaseLayout
+  title="选型决策、排名口径与计费机制体系（16篇） | 梯子推荐2027"
+  description="涵盖2027核心榜单规则、低门槛对比、年付整年总量防坑、不限时按量包、单GB真实成本与买前6项指标核对清单。"
+  canonicalPath="/decisions/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题百科', href: '/topics/' }, { label: '选型与算价' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">选型决策、排名口径与计费机制体系（{articles.length} 篇）</h1>
+    <p class="tj-lead">解决买方下单前的核心认知差：怎么看榜单口径、单 GB 真实公式、按月重置 vs 整年总量(`annual_total`)防坑与 1 主 1 备容灾架构。</p>
+  </section>
+  <ArticleDirectoryList articles={articles} />
+</BaseLayout>

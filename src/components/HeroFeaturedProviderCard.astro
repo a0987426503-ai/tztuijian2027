@@ -1,0 +1,56 @@
+---
+import type { Provider, Huanqiuti12 } from '../lib/schemas';
+
+interface Props {
+  provider: Provider;
+  tiers12: Huanqiuti12;
+}
+
+const { provider, tiers12 } = Astro.props;
+
+if (provider.brandId !== 'huanqiuti' || !provider.isSpecialFeatured || provider.rank !== 1) {
+  throw new Error('HeroFeaturedProviderCard is strictly restricted to Rank #1 Huanqiuti.');
+}
+---
+<aside class="tj-hero-featured" data-brand="huanqiuti" data-featured="unique-rank1">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+      <span class="tj-featured-tag">第 1 名 · 全站唯一首席主推</span>
+      <span class="tj-badge tj-badge-verified">{provider.lineTypeRaw} · {provider.protocols.join('/')}</span>
+    </div>
+
+    <h2 style="margin:0.75rem 0 0.35rem;font-size:1.38rem;">
+      {provider.brandName}
+      <span style="font-size:0.88rem;font-weight:500;color:var(--tj-ink-muted);margin-left:0.35rem;">({provider.launchedYear ?? '2024'}年)</span>
+    </h2>
+
+    <p style="margin:0 0 0.85rem;font-size:0.9rem;color:var(--tj-ink-secondary);">
+      全站唯一配置 12 档官网价格动态核查专栏：含 ¥19 轻享月付（120GB 快照 / 110GB 旧口待核）、¥96 年付(60GB/月)，以及 ¥15/¥99/多档弹性按量包透明声明。
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.55rem;background:var(--tj-bg-canvas);padding:0.75rem;border-radius:var(--tj-radius-sm);border:1px solid var(--tj-border-hairline);font-size:0.86rem;">
+      <div>
+        <div style="color:var(--tj-ink-muted);font-size:0.76rem;">核实月付门槛</div>
+        <div class="tj-num" style="font-weight:700;font-size:1.05rem;">¥{provider.minMonthlyPrice} 起</div>
+        <div style="font-size:0.74rem;color:var(--tj-ink-secondary);line-height:1.35;margin-top:2px;">120GB 历史快照，另有110GB旧记录，待核实</div>
+      </div>
+      <div>
+        <div style="color:var(--tj-ink-muted);font-size:0.76rem;">优惠码（快照已录）</div>
+        <div class="tj-mono" style="font-weight:700;font-size:1.02rem;color:var(--tj-accent-featured);">{provider.couponCode}</div>
+      </div>
+      <div>
+        <div style="color:var(--tj-ink-muted);font-size:0.76rem;">官网截屏价位覆盖</div>
+        <div class="tj-num" style="font-weight:600;">{tiers12.tiers.length} 档全收录</div>
+      </div>
+      <div>
+        <div style="color:var(--tj-ink-muted);font-size:0.76rem;">数据合规声明</div>
+        <div><span class="tj-badge tj-badge-pending">部分字段待核实</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tj-btn-row" style="margin-top:0.25rem;">
+    <a class="tj-btn tj-btn-featured" href="/providers/huanqiuti/" style="flex:1 1 auto;">查看 12 档详核</a>
+    <a class="tj-btn tj-btn-outline" href="/go/huanqiuti/" rel="nofollow sponsored noopener">直达入口(含披露)</a>
+  </div>
+</aside>

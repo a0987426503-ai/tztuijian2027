@@ -1,0 +1,1282 @@
+[
+  {
+    "faqId": "FAQ-001",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "2027年核心20家榜单排名依据是什么，是否受推广费影响？",
+    "shortAnswer": "本站20家排位与商业推广严格解耦：环球梯固定第1名作为全站唯一特殊主推，闪跃固定第7名普通待遇，其余18家维持原始评估顺位不变。",
+    "relatedArticleId": "TJ-001"
+  },
+  {
+    "faqId": "FAQ-002",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "新手第一次买梯子应该先买月付还是直接买年付？",
+    "shortAnswer": "一律建议先买最低门槛月付试测本地网络1个月（如¥15–¥25档或环球梯¥19），确认晚高峰与设备兼容正常后再决定是否转按月重置年付。",
+    "relatedArticleId": "TJ-009"
+  },
+  {
+    "faqId": "FAQ-003",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "预算10元以内月付有哪些选择，极连云9.9元和闪跃8元怎么选？",
+    "shortAnswer": "10元内超轻档里，极连云¥9.9提供60GB/月适合轻量日常；闪跃微光Mini ¥8仅含5GB/月仅适合极低频网页查询或手机备用。",
+    "relatedArticleId": "TJ-004"
+  },
+  {
+    "faqId": "FAQ-004",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "如何快速判断一款低价套餐是不是真划算？",
+    "shortAnswer": "把“套餐实付价格÷（标称流量÷预期倍率×实际利用率）”即可算出真实单GB成本；切忌只看标称GB总数忽略高倍率与月底过期浪费。",
+    "relatedArticleId": "TJ-008"
+  },
+  {
+    "faqId": "FAQ-005",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "什么是“1主1备”异构双机场容灾方案？",
+    "shortAnswer": "主力用高性价比月付套餐处理日常工作与视频，另外配一家一次性不限时按量包（如¥169–¥239档）导入同一个客户端Fallback组防单点故障。",
+    "relatedArticleId": "TJ-015"
+  },
+  {
+    "faqId": "FAQ-006",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "传统商业VPN与采用代理协议的机场核心区别在哪？",
+    "shortAnswer": "传统VPN多为单通道固定握手机制易受特征拦截；现代代理服务商基于VLESS/Trojan等规则分流架构，支持国内外分流且延迟更低。",
+    "relatedArticleId": "TJ-016"
+  },
+  {
+    "faqId": "FAQ-007",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "为什么本站没有制作电信/联通/移动三网实时测速排名？",
+    "shortAnswer": "不同城市宽带、时段与本地路由差异极大，本站严禁编造或用一次性历史跑分冒充三网实时速度，改为在TJ-016教用户使用本地真连接自检。",
+    "relatedArticleId": "TJ-016"
+  },
+  {
+    "faqId": "FAQ-008",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "下单前至少应独立核查哪几项公开指标？",
+    "shortAnswer": "确认计费周期口径、重置日规则、设备数与并发IP上限、退款门槛、是否有高倍率节点标注，以及是否保留官网备用发布页入口。",
+    "relatedArticleId": "TJ-014"
+  },
+  {
+    "faqId": "FAQ-009",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "15元入门月付档目前核心库里有哪些品牌可选？",
+    "shortAnswer": "核心库¥15月付代表包括可信云(60GB)、速界(50GB)、边缘节点(50GB)与快狸(30~50GB区间浮动配额)，环球梯截图中亦有¥15待核实档。",
+    "relatedArticleId": "TJ-003"
+  },
+  {
+    "faqId": "FAQ-010",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "老牌机场和超低价新站怎么权衡资金安全？",
+    "shortAnswer": "切忌被“买两年送一年”或低于服务器成本的永久套餐诱导，尽量选成立信息透明、支持合理短周期且能提供工单支持的稳定站点。",
+    "relatedArticleId": "TJ-002"
+  },
+  {
+    "faqId": "FAQ-011",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "没有官方优惠码的品牌是不是就不值得买？",
+    "shortAnswer": "不是。核心库中隐形人、飞V、灵动云、梯子云、暮光加速、浪网等6家均不设复杂优惠码，采用直接透明标价方式，反而不必担心假券诈骗。",
+    "relatedArticleId": "TJ-013"
+  },
+  {
+    "faqId": "FAQ-012",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "如何估算自己每月需要60GB、120GB还是300GB？",
+    "shortAnswer": "纯文字AI与查资料每月通常20–50GB即可；频繁看1080p视频建议120–150GB起；下载4K海外素材或AI多模态重度生产需考虑300GB+。",
+    "relatedArticleId": "TJ-010"
+  },
+  {
+    "faqId": "FAQ-013",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "购买日30天滚动重置和每月1号固定清零哪种更划算？",
+    "shortAnswer": "购买日每30天滚动最公平，月中下单也能拿满30天；每月固定1号清零若在25号购买，头5天实际只享极短首期（除非网站按天折算）。",
+    "relatedArticleId": "TJ-011"
+  },
+  {
+    "faqId": "FAQ-014",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "同一品牌按月重置年付与按年总量年付有什么区别？",
+    "shortAnswer": "按月重置年付每个月都会刷新固定额度（如60GB/月）；整年总量(`annual_total`)是把一年70GB或1TB一次发放，用完当年就不再刷新。",
+    "relatedArticleId": "TJ-006"
+  },
+  {
+    "faqId": "FAQ-015",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "节点标注2x或3x倍率是什么意思？",
+    "shortAnswer": "使用标注2x倍率的节点看1GB视频，面板后台会按2GB扣减你的套餐总流量额度；高倍率多见于特殊专线或流媒体解锁线路。",
+    "relatedArticleId": "TJ-012"
+  },
+  {
+    "faqId": "FAQ-016",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "提前续费会把当前账期没用完的流量清零吗？",
+    "shortAnswer": "多数面板会在当前账期到期后自动顺延或立即重置，具体以不同机场面板提示为准，续费前建议先看剩余天数或截屏询问工单。",
+    "relatedArticleId": "TJ-011"
+  },
+  {
+    "faqId": "FAQ-017",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "为什么不建议把全年低频需求押在未知新站上？",
+    "shortAnswer": "年付沉没折旧高，若使用不满3–6个月服务中断便会明显跑输按月灵活购买。应先用月付算清回本临界月份。",
+    "relatedArticleId": "TJ-009"
+  },
+  {
+    "faqId": "FAQ-018",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "2027年无AFF中立口径榜单是怎么保证客观性的？",
+    "shortAnswer": "明确在页眉与披露页公布推广链接关系，排名先后与评分不受任何单次佣金高低左右，保留全部负向风险与待核实字段。",
+    "relatedArticleId": "TJ-002"
+  },
+  {
+    "faqId": "FAQ-019",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "哪些机场提供60GB/月 96元年付活动包？",
+    "shortAnswer": "核心20家快照中环球梯(#1)、大佬云(#2)、云界线(#3)、神行加速(#4)、榴莲云(#5)、闪电鼠(#6)、闪跃(#7)、光速云(#9)、可信云(#17)均有¥96档记录。",
+    "relatedArticleId": "TJ-005"
+  },
+  {
+    "faqId": "FAQ-020",
+    "topicGroup": "ranking_selection",
+    "topicGroupLabel": "选型决策与榜单口径",
+    "question": "怎么利用7天试测降档法节省长期网费？",
+    "shortAnswer": "首月选入门档并用客户端统计面板连续观察7天日均流量；若估算月用率不足套餐总额30%，次月立即下调一档即可避免过期浪费。",
+    "relatedArticleId": "TJ-010"
+  },
+  {
+    "faqId": "FAQ-021",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯（#1）官网一共有多少个价格档位，为什么旧博客只写了2档？",
+    "shortAnswer": "官网套餐页共可见12个定价：¥96、¥15、¥19、¥29、¥39、¥52、¥69、¥128、备用¥39、¥99、¥299、¥688；早期Astro核心JSON仅收录最常见的¥19月付和¥96年付2档。",
+    "relatedArticleId": "TJ-018"
+  },
+  {
+    "faqId": "FAQ-022",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯¥15和¥99两档为什么目前标为待核实？",
+    "shortAnswer": "历史结构化快照与VitePress百科中未收录¥15，且¥99在旧版百科处对应为¥86随行包。为遵循零编造原则，两档具体名称与配额维持pending_verification。",
+    "relatedArticleId": "TJ-020"
+  },
+  {
+    "faqId": "FAQ-023",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯¥19轻享月付到底是120GB还是110GB？",
+    "shortAnswer": "在Astro 7核心结构化JSON(`providers.json`)中固定记录为120GB/月；旧文TK-002正文曾口头写过110GB。本站双口径如实保留并建议以结账页实时显示为准。",
+    "relatedArticleId": "TJ-019"
+  },
+  {
+    "faqId": "FAQ-024",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯¥96年付学生版/年付特惠的流量是如何重置的？",
+    "shortAnswer": "已核实口径为¥96/年，配额60GB/月并按月重置（`monthly_reset`），折合月均约¥8，适合已验证本地链路稳定的轻量用户。",
+    "relatedArticleId": "TJ-019"
+  },
+  {
+    "faqId": "FAQ-025",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯¥29、¥39、¥52、¥69、¥128五档月付目前哪些信息已明确？",
+    "shortAnswer": "用户截图与历史名称已明确分别为环球畅享(¥29)、环球畅游(¥39)、环球进阶(¥52)、环球尊享(¥69)、环球极客(¥128)，其精确月GB额度尚待官网面板人工确认。",
+    "relatedArticleId": "TJ-021"
+  },
+  {
+    "faqId": "FAQ-026",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯¥39备用包、¥299灵活包、¥688海量包属于什么周期？",
+    "shortAnswer": "三档均为一次性不限时按量弹性包（`one_time`），不随自然月自动清零；具体起配GB额度目前标记pending_verification待官网核实。",
+    "relatedArticleId": "TJ-023"
+  },
+  {
+    "faqId": "FAQ-027",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "为什么环球梯¥99与历史¥86随行包存在版本冲突？",
+    "shortAnswer": "在备用包(¥39)与灵活包(¥299)之间，旧VitePress文档记录为随行包¥86，新版价格截图出现¥99，可能属价格调整或新版档位替换，待人工进一步证实。",
+    "relatedArticleId": "TJ-024"
+  },
+  {
+    "faqId": "FAQ-028",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯优惠码HQ66怎么使用，是否有固定折扣保证？",
+    "shortAnswer": "在官网下单结算页面输入 `HQ66`（注意区分大小写）；历史快照记录该码存在但未锁定恒定折扣率，最终减免金额以结算页实时显示为准。",
+    "relatedArticleId": "TJ-025"
+  },
+  {
+    "faqId": "FAQ-029",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯采用了什么核心线路与传输协议？",
+    "shortAnswer": "公开档案记录上线于2024年，定位IEPL专线传输并支持VLESS协议；建议用户使用Clash Verge Rev（Mihomo内核）或Shadowrocket最新版导入。",
+    "relatedArticleId": "TJ-026"
+  },
+  {
+    "faqId": "FAQ-030",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "为什么环球梯是本站唯一的特殊主推品牌？",
+    "shortAnswer": "基于站内已确认的Rank #1主推政策，仅环球梯拥有首页首席卡片与专属专栏CAT-02（12篇）；其余全部服务商按标准排位顺次客观展现。",
+    "relatedArticleId": "TJ-017"
+  },
+  {
+    "faqId": "FAQ-031",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "新手预算20元左右，选环球梯¥19月付还是直接冲¥96年付？",
+    "shortAnswer": "一律建议首单先拍¥19轻享月付测试自己宽带夜间表现与日常软件兼容，连续用满2–3周无误后下一周期再决定是否切换¥96年付。",
+    "relatedArticleId": "TJ-019"
+  },
+  {
+    "faqId": "FAQ-032",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯和排名第2的大佬云主要差异在哪里？",
+    "shortAnswer": "环球梯¥19/120GB入门门槛略低且高阶提供12档月付+弹性备用包序列；大佬云¥19.99/100GB起步且另有¥25/150GB与¥96年付，两者均支持优惠码。",
+    "relatedArticleId": "TJ-028"
+  },
+  {
+    "faqId": "FAQ-033",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯对比第3名云界线、第7名闪跃各自适合什么人群？",
+    "shortAnswer": "需要IEPL且想有弹性按量档位过渡的可看环球梯；纯重度月付150GB预算卡在¥22可看云界线；偏好1x倍率IPLC大流量月付梯度可按常规第7顺位参考闪跃。",
+    "relatedArticleId": "TJ-028"
+  },
+  {
+    "faqId": "FAQ-034",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "为什么在本站环球梯的8档缺失GB处能看到pending_verification标志？",
+    "shortAnswer": "站点严格执行“未有截图或面板原始数字佐证的字段一律不许猜测填充”，显式标牌旨在提醒读者下单前前往官网确认实时流量额度。",
+    "relatedArticleId": "TJ-018"
+  },
+  {
+    "faqId": "FAQ-035",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯的IEPL专线支持哪些主流桌面和手机客户端？",
+    "shortAnswer": "支持目前2027活跃的Clash Verge Rev、v2rayN、Mihomo Party、sing-box 1.11+、iOS Shadowrocket与Stash以及Android FlClash。",
+    "relatedArticleId": "TJ-026"
+  },
+  {
+    "faqId": "FAQ-036",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "购买环球梯¥299灵活包或¥688海量包前应该注意什么？",
+    "shortAnswer": "大额一次性流量包涉及较长的资金沉淀周期，务必先用低价月付或¥39备用包测试确认售后响应及自身使用习惯后再行加购大包。",
+    "relatedArticleId": "TJ-023"
+  },
+  {
+    "faqId": "FAQ-037",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "如果已有环球梯旧版订阅地址无法拉取节点该怎么办？",
+    "shortAnswer": "请勿在陌生第三方网站在线转换，先进入官网面板检查最新防失联域名是否变更或联系工单重置订阅Token。",
+    "relatedArticleId": "TJ-027"
+  },
+  {
+    "faqId": "FAQ-038",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯官网纯正域名为什么和推广链接标注不同？",
+    "shortAnswer": "为统一规范管理推广披露与防假冒仿冒站误导，核心库对尚未独立校验的非推广域名标待核实，统一通过明确披露页引导合规入口。",
+    "relatedArticleId": "TJ-025"
+  },
+  {
+    "faqId": "FAQ-039",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "环球梯的退款及售后政策在哪里核实最准确？",
+    "shortAnswer": "下单前务必在结算页底部或官网条款(TOS)查看最新时间与已用流量退款限制（一般虚拟服务超一定天/流量比例不予受理），并保留支付凭证。",
+    "relatedArticleId": "TJ-027"
+  },
+  {
+    "faqId": "FAQ-040",
+    "topicGroup": "huanqiuti_12_tiers",
+    "topicGroupLabel": "环球梯(#1)12档与口径",
+    "question": "使用HQ66下单后忘记输入优惠码能找客服补差吗？",
+    "shortAnswer": "绝大多数自助面板系统无法在已支付订单后手工退补优惠码差额，提交付款前请务必核对结算页实付金额是否变化。",
+    "relatedArticleId": "TJ-025"
+  },
+  {
+    "faqId": "FAQ-041",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "闪跃（Shanyue）在本站排第几名，有什么特殊待遇吗？",
+    "shortAnswer": "闪跃固定排第7名，完全按普通机场待遇展示，不享受任何特殊推荐徽章、首页置顶或加权展示。",
+    "relatedArticleId": "TJ-029"
+  },
+  {
+    "faqId": "FAQ-042",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "闪跃（Shanyue）完整6档官方套餐具体是什么？",
+    "shortAnswer": "包含微光Mini(¥8/5GB/月付)、闪动Flicker(¥24/150GB/月付)、飞跃Leap(¥44/300GB/月付)、瞬移Teleport(¥84/600GB/月付)、跃迁Warp(¥134/1TB/整年总量)与闪跃年付版(¥96/60GB/月/年付)。",
+    "relatedArticleId": "TJ-030"
+  },
+  {
+    "faqId": "FAQ-043",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "闪跃¥96年付版和¥134跃迁Warp最大陷阱区分在哪？",
+    "shortAnswer": "¥96年付版属于每月重置60GB(累计全年720GB)；而¥134跃迁Warp是1TB(`1024GB`)整年总流量(`annual_total`)一次性分配，用完当年即耗尽不再每月补发。",
+    "relatedArticleId": "TJ-031"
+  },
+  {
+    "faqId": "FAQ-044",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "闪跃的优惠码和官方AFF推广地址有变化吗？",
+    "shortAnswer": "严格保留优惠码 `shanyue` 及原有AFF入口参数不变；所有条款与实时折扣率请于官网结账页面核对。",
+    "relatedArticleId": "TJ-032"
+  },
+  {
+    "faqId": "FAQ-045",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "闪跃(#7)与紧邻第8名极连云应该怎么对比选型？",
+    "shortAnswer": "极连云强项在¥9.9/60GB至¥30.5/200GB低预算短周期档位（无年付包）；闪跃则从¥8极轻到¥84/600GB覆盖更大容量月付并有双年付选项。",
+    "relatedArticleId": "TJ-033"
+  },
+  {
+    "faqId": "FAQ-046",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "大佬云（#2）与云界线（#3）差价仅2元怎么抉择？",
+    "shortAnswer": "大佬云¥19.99给100GB/月，云界线¥22给150GB/月；多加2元即可多获50%月流量，中度视频用户选云界线单GB成本更低。",
+    "relatedArticleId": "TJ-076"
+  },
+  {
+    "faqId": "FAQ-047",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "神行加速（#4）对比榴莲云（#5）有哪些具体差别？",
+    "shortAnswer": "神行加速¥23/120GB(code:sx0077)，榴莲云¥24/140GB(code:ll88)，两者年付特惠均为¥96/60GB每月，适合对20元档有差异偏好的用户按优惠码测试。",
+    "relatedArticleId": "TJ-077"
+  },
+  {
+    "faqId": "FAQ-048",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "闪电鼠（#6）与云界线（#3）同为22元月付为什么推荐顺序有别？",
+    "shortAnswer": "同是¥22月付档，云界线给150GB而闪电鼠给120GB；且历史稳定性参考顺位云界线在第3位。",
+    "relatedArticleId": "TJ-078"
+  },
+  {
+    "faqId": "FAQ-049",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "光速云（#9）优惠码AMM的“新人8折”说明指什么？",
+    "shortAnswer": "核心快照中仅光速云特别标注了`AMM`新人8折核销记录（¥18入门100GB月付折后门坎更低）；下单前仍须在结账页面确认首单适用范围。",
+    "relatedArticleId": "TJ-047"
+  },
+  {
+    "faqId": "FAQ-050",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "核心20家机场里哪6家提供“一次性不限时流量包”？",
+    "shortAnswer": "第10名隐形人(¥229/160GB起)、第11名飞V(¥189/130GB起)、第12名灵动云(¥199/150GB起)、第13名梯子云(¥169/120GB起)、第14名暮光加速(¥219/150GB起)、第15名浪网(¥239/180GB起)。",
+    "relatedArticleId": "TJ-007"
+  },
+  {
+    "faqId": "FAQ-051",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "6家一次性不限时流量包谁的入手总价最低，谁最适合大容量备选？",
+    "shortAnswer": "梯子云¥169(120GB起)启动总价最低适合热备；浪网¥239(180GB起)单GB起始折算较低且起配大容量。",
+    "relatedArticleId": "TJ-073"
+  },
+  {
+    "faqId": "FAQ-052",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "为什么购买隐形人、飞V等6家按量机场时找不到优惠码？",
+    "shortAnswer": "这6家按量与常规混合品牌（#10–#15）官方未配置公开优惠码，切勿在非官网渠道花费金钱购买假“内部折扣码”。",
+    "relatedArticleId": "TJ-049"
+  },
+  {
+    "faqId": "FAQ-053",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "灵动云（#12）¥99和暮光加速（#14）¥109两款年付有什么需高度警惕的共同点？",
+    "shortAnswer": "两者同为`annual_total`整年总量70GB机制——平均每月仅约5.8GB！只适合极低频文本备用，绝对不能当作每月70GB主力影音包购买。",
+    "relatedArticleId": "TJ-082"
+  },
+  {
+    "faqId": "FAQ-054",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "光年梯（#16）¥18给110GB与¥89年付50GB/月适合什么定位？",
+    "shortAnswer": "¥18比常规¥18/100GB略多10GB配额（另有优惠码`GNT80`）；¥89年付门坎虽低于常见¥96但月流量仅50GB，按需评估即可。",
+    "relatedArticleId": "TJ-060"
+  },
+  {
+    "faqId": "FAQ-055",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "可信云（#17）、速界（#18）、边缘节点（#19）三家15元档怎么选？",
+    "shortAnswer": "可信云¥15给60GB且年付¥96/60GB；速界¥15给50GB但¥90年付却给70GB/月；边缘节点¥15限时月付给50GB。月付入门可信云稍占流量优，轻量包年速界90元颇具亮眼。",
+    "relatedArticleId": "TJ-084"
+  },
+  {
+    "faqId": "FAQ-056",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "第20名快狸的“30~50GB”区间流量是什么意思？",
+    "shortAnswer": "快狸是核心库中唯一标注区间浮动流量的服务商（月付¥15及年付¥120档均标30~50GB）；下单前务必截屏确认当前结账期分给的明确配额。",
+    "relatedArticleId": "TJ-068"
+  },
+  {
+    "faqId": "FAQ-057",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "飞V（#11）为什么有高达¥110/800GB的高端月付档？",
+    "shortAnswer": "相比多数仅有100–200GB档的品牌，飞V将单月配额延展至380GB(¥50)和800GB(¥110)，专门覆盖高用量视频/素材创作者单月不爆表需求。",
+    "relatedArticleId": "TJ-050"
+  },
+  {
+    "faqId": "FAQ-058",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "梯子云（#13）¥89年付保活包对比自家¥169不限时包怎么选？",
+    "shortAnswer": "如果一年稳用超过120GB且每期都能用掉30GB以上，¥89/年(每月60GB)单价低得多；若半年用不到10GB甚至只应急几天，¥169按量不浪费跨年才划算。",
+    "relatedArticleId": "TJ-054"
+  },
+  {
+    "faqId": "FAQ-059",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "边缘节点（#19）对比快狸（#20）15元档最大的决定性因素是什么？",
+    "shortAnswer": "确定性。边缘节点¥15给固定50GB；而快狸存在30~50GB区间浮动，对预算卡死的用户固定额度更安心。",
+    "relatedArticleId": "TJ-085"
+  },
+  {
+    "faqId": "FAQ-060",
+    "topicGroup": "providers_and_shanyue",
+    "topicGroupLabel": "闪跃(#7)与其余19家品牌",
+    "question": "核心20家之外的网络游击小品牌为什么不列入主推列表？",
+    "shortAnswer": "本站坚持核心20家架构边界，所有入库品牌均经过多轮历史档案核查与清晰结构化建档，不把未经追踪的临时野鸡站混入主表。",
+    "relatedArticleId": "TJ-002"
+  },
+  {
+    "faqId": "FAQ-061",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "“标称单GB价格”和“有效单GB真实成本”到底差在哪里？",
+    "shortAnswer": "标称价格只拿月费除标称流量；有效成本必须扣除未用完每月清零废掉的部分（如150GB只用了50GB则有效利用率33%），并乘上节点倍率开销。",
+    "relatedArticleId": "TJ-008"
+  },
+  {
+    "faqId": "FAQ-062",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "节点倍率2x会不会让我的100GB套餐实际上只相当于50GB？",
+    "shortAnswer": "是的。如果全月固定连接2x倍率节点看高清视频，100GB总额度实际只可传输约50GB真实下行数据包。",
+    "relatedArticleId": "TJ-012"
+  },
+  {
+    "faqId": "FAQ-063",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "有0.2x或0.5x低倍率节点吗，适合什么场景使用？",
+    "shortAnswer": "部分机场对高负载冷门直连/下载专属路线设0.5x甚至0.2x优惠倍率，极适合夜间拉取GitHub镜像或下载较大软件安装包省流。",
+    "relatedArticleId": "TJ-012"
+  },
+  {
+    "faqId": "FAQ-064",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "怎么准确算清楚月付与年付在“用几个月后”回本？",
+    "shortAnswer": "用`年付总价÷折后月付单价`即可得回本临界月数。例如¥96年付对比¥19月付，第6个月起即开始赚回本金，但前提是前半年不中断。",
+    "relatedArticleId": "TJ-009"
+  },
+  {
+    "faqId": "FAQ-065",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "为什么很多用户以为买年付能省一半钱结果反而亏了？",
+    "shortAnswer": "两类原因：第一是忽视“跑路/更换地区”提前终止的剩余折旧损失；第二是错把`annual_total`全年70GB包误买成主力日常包，第2个月就用光不得不另掏月付。",
+    "relatedArticleId": "TJ-006"
+  },
+  {
+    "faqId": "FAQ-066",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "如果当月15号就把100GB流量提前用完了，直接买流量重置包还是再买个备用包划算？",
+    "shortAnswer": "通常单站面板自带“按比例提前手动重置”需全额收一期月费且可能提前算下月起始日；若手头已有备用不限时按量包，平滑顶过剩下的15天反而不吃亏。",
+    "relatedArticleId": "TJ-011"
+  },
+  {
+    "faqId": "FAQ-067",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "一次性不限时流量包是不是真的永久有效不回收？",
+    "shortAnswer": "许多按量包会在TOS中隐含“超过90天或180天零连接登录即视为僵尸号暂停/回收”或最低余额保活条款，下单前必须阅读该站TOS。",
+    "relatedArticleId": "TJ-007"
+  },
+  {
+    "faqId": "FAQ-068",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "套餐到期后不续费，我的自定义规则和旧订阅还能保留几天？",
+    "shortAnswer": "各机场政策不同，通常到期7至30天后面板数据库会清退长期未续费用户的节点UUID权限；续费前若发现404需回面板重新生成。",
+    "relatedArticleId": "TJ-172"
+  },
+  {
+    "faqId": "FAQ-069",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "购买前如何评估一套120GB套餐加一个¥39备用包的全年总成本？",
+    "shortAnswer": "`年主力花费 + 低频溢出备用花费 = 年度真实网络支出`。多数普通人主力配96元/年(60GB/月)再叠一个¥169–¥199按量应急，年均支出仅约两百元出头。",
+    "relatedArticleId": "TJ-008"
+  },
+  {
+    "faqId": "FAQ-070",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "为什么有些机场写明“每月1日清零”，我在5号买和25号买价格一样？",
+    "shortAnswer": "固定自然月1日重置型面板若不开启按天折算计费，25号付款只能用当月剩余5天即迎来1号重置，务必避开月末最后几天入手该类面板。",
+    "relatedArticleId": "TJ-011"
+  },
+  {
+    "faqId": "FAQ-071",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "未到期在面板点了“手动重置当前流量”，下个月重置日会延后吗？",
+    "shortAnswer": "大多数Whmcs/V2Board/SSP面板对“单纯购买重置流量包”只刷新当期用量而不延后原本的到期结算日期；购买前请核对面板弹框二次确认提示。",
+    "relatedArticleId": "TJ-011"
+  },
+  {
+    "faqId": "FAQ-072",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "如何用客户端实际流量反推自己到底买大了还是买小了？",
+    "shortAnswer": "连续14天查看Clash连接统计累积，乘以2.1即可预估自然月实际代理流量（含协议开销后再放大约15%作安全余量）。",
+    "relatedArticleId": "TJ-010"
+  },
+  {
+    "faqId": "FAQ-073",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "优惠码是一次性生效还是续费终身有效？",
+    "shortAnswer": "大多数公开折扣码（包括部分新人8折如AMM）仅限首次购买订单；是否包含续费优惠需在结算页确认是否标注“循环优惠”。",
+    "relatedArticleId": "TJ-013"
+  },
+  {
+    "faqId": "FAQ-074",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "为什么有时候在节点列表里看到很多1x但月底统计仍然超标？",
+    "shortAnswer": "除高倍率节点外，UDP重传丢包、游戏/QUIC并发连接握手开销以及后台忘记关代理的网盘同步均会产生账面耗流。",
+    "relatedArticleId": "TJ-144"
+  },
+  {
+    "faqId": "FAQ-075",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "哪些日常网络活动其实根本不应该走代理配额？",
+    "shortAnswer": "国内淘宝/微信/B站直连视频、Steam下载大游戏安装包、迅雷/qBittorrent下载及系统大版本ISO更新统统必须走直连(`DIRECT`)。",
+    "relatedArticleId": "TJ-142"
+  },
+  {
+    "faqId": "FAQ-076",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "60GB套餐如果纯用在学术文献检索和ChatGPT文字对话够不够？",
+    "shortAnswer": "非常充足。纯文字API、网页与PDF检索每天消耗通常在200MB–600MB之间，一个月总用量一般不超过20GB。",
+    "relatedArticleId": "TJ-184"
+  },
+  {
+    "faqId": "FAQ-077",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "家庭宽带3–5口人共用一个按月重置机场需要配多少流量起步？",
+    "shortAnswer": "即使严格设置国内与下载直连，家庭多台手机加客厅电视盒4K流媒体建议每月至少200GB–300GB起步，否则极易月中抢着用完。",
+    "relatedArticleId": "TJ-155"
+  },
+  {
+    "faqId": "FAQ-078",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "机场套餐支持多人低价凑钱合租吗？",
+    "shortAnswer": "不推荐且极易封号。虽然套餐写不限设备，但跨寝室跨宽带多公网IP高频并发会直接触发面板IP限额审计甚至封停。",
+    "relatedArticleId": "TJ-170"
+  },
+  {
+    "faqId": "FAQ-079",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "同一家机场不同价位档（如¥19、¥39、¥69）核心差别是什么？",
+    "shortAnswer": "不同价位核心体现每月可用总流量配额阶梯，部分高阶档位可能开放特定高倍率专属节点或提高同时在线并发限制。",
+    "relatedArticleId": "TJ-021"
+  },
+  {
+    "faqId": "FAQ-080",
+    "topicGroup": "billing_and_cost",
+    "topicGroupLabel": "单GB成本与计费规则",
+    "question": "2027年还能找到真正免费无限且稳定的公益Clash节点吗？",
+    "shortAnswer": "极不建议用于日常主用。公开免费池伴随严重隐私嗅探/中间人劫持风险、极低带宽与随时失联，重要账号登录切忌经由来路不明免费节点。",
+    "relatedArticleId": "TJ-086"
+  },
+  {
+    "faqId": "FAQ-081",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "为什么2027年强烈建议卸载停更已久的Clash for Windows？",
+    "shortAnswer": "Clash for Windows已于多年前停止维护并删库，不仅遗留未修补的Electron安全漏洞，且旧内核不支持现代VLESS Reality及新规则集语法。",
+    "relatedArticleId": "TJ-087"
+  },
+  {
+    "faqId": "FAQ-082",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "Windows电脑现在首选Clash Verge Rev还是v2rayN？",
+    "shortAnswer": "规则分流直观可视与美观现代UI首选Clash Verge Rev（基于Mihomo）；偏好轻量多核心切换（含sing-box/Xray核心）与传统列表可选v2rayN。",
+    "relatedArticleId": "TJ-088"
+  },
+  {
+    "faqId": "FAQ-083",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "苹果macOS电脑买付费的Stash还是用开源Clash Verge Rev？",
+    "shortAnswer": "追求iCloud多端同步配置、macOS与iOS原生Swift UI极低耗电预算充足选Stash；追求免费全功能自定义覆写脚本选Clash Verge Rev。",
+    "relatedArticleId": "TJ-092"
+  },
+  {
+    "faqId": "FAQ-084",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "安卓手机在FlClash和ClashMetaForAndroid之间怎么选？",
+    "shortAnswer": "FlClash界面现代且跨桌面与移动端UI一致易于上手；ClashMetaForAndroid生态成熟后台稳定，两款均兼容主流Mihomo规则订阅。",
+    "relatedArticleId": "TJ-094"
+  },
+  {
+    "faqId": "FAQ-085",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "iPhone用户买Shadowrocket小火箭、Stash还是Loon？",
+    "shortAnswer": "入门性价比与生态教程最广首选Shadowrocket($2.99一次性)；重度iOS玩家喜欢精美重写/脚本与苹果全家桶联动选Stash或Loon。",
+    "relatedArticleId": "TJ-095"
+  },
+  {
+    "faqId": "FAQ-086",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "国内Apple ID搜不到Shadowrocket，去买某宝十几块“共享外区ID”安全吗？",
+    "shortAnswer": "极度危险！登录他人共享Apple ID极易触发远程锁机敲诈或iCloud相册隐私同步外泄。务必自行免费注册外区ID配合正规官网礼品卡充值购买。",
+    "relatedArticleId": "TJ-096"
+  },
+  {
+    "faqId": "FAQ-087",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "Mac打开下载的开源代理客户端提示“已损坏，无法打开”怎么办？",
+    "shortAnswer": "因开源应用未向苹果缴纳高额公证费触发Gatekeeper拦截。确认是从官方GitHub Release页面下载校验无误后，在终端执行`xattr -cr`清理隔离属性即可打开。",
+    "relatedArticleId": "TJ-093"
+  },
+  {
+    "faqId": "FAQ-088",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "Windows下开启System Proxy系统代理和开启TUN模式本质区别在哪？",
+    "shortAnswer": "System Proxy只通知浏览器等遵循系统设置的软件走代理；TUN创建虚拟网卡接管系统底层几乎全部TCP/UDP流量（适合终端/游戏/不守代理的桌面软件）。",
+    "relatedArticleId": "TJ-090"
+  },
+  {
+    "faqId": "FAQ-089",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "什么时候需要在Clash Verge Rev里打开Service Mode（服务模式）？",
+    "shortAnswer": "当需要开启TUN虚拟网卡接管全系统流量，且希望避免每次弹窗提示管理员权限(UAC)时，先安装激活Service Mode守护进程即可。",
+    "relatedArticleId": "TJ-090"
+  },
+  {
+    "faqId": "FAQ-090",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "拿到机场订阅链接后点击“一键导入”没反应怎么办？",
+    "shortAnswer": "打开客户端Profiles页面直接粘贴完整HTTPS订阅URL点击Import/下载；部分国产浏览器会拦截自定义协议唤醒(`clash://`)。",
+    "relatedArticleId": "TJ-105"
+  },
+  {
+    "faqId": "FAQ-091",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "为什么同一账号下后台给了Clash、v2rayN、Shadowrocket好几种格式订阅链接？",
+    "shortAnswer": "Clash需要含`proxies/proxy-groups/rules`的完整YAML；通用Base64仅列节点清单，导入需客户端自行配一套外围分流规则。",
+    "relatedArticleId": "TJ-103"
+  },
+  {
+    "faqId": "FAQ-092",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "机场的订阅自动更新间隔一般设成几小时比较稳妥？",
+    "shortAnswer": "日常设12至24小时(`720–1440`分钟)即可；频率设太短会无意义占用机场服务器负载甚至因请求过频触发429限流。",
+    "relatedArticleId": "TJ-104"
+  },
+  {
+    "faqId": "FAQ-093",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "Fake-IP与Redir-Host两种DNS解析模式怎么抉择？",
+    "shortAnswer": "Fake-IP跳过首次本地DNS往返，打开海外网页速度更快、规则更易控；但内网开发、游戏联机或NAS局域网排障不便时改用Redir-Host兼容更佳。",
+    "relatedArticleId": "TJ-109"
+  },
+  {
+    "faqId": "FAQ-094",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "为什么不要把机场Clash订阅丢进不明第三方在线“订阅转换网站”？",
+    "shortAnswer": "在线转换需要把你带有核心鉴权Token的明文链接传给第三方后端，存在极高节点被采集盗刷流量的泄密风险。应优先用本地桌面工具转换。",
+    "relatedArticleId": "TJ-108"
+  },
+  {
+    "faqId": "FAQ-095",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "Mihomo新推的MRS二进制规则集相比传统Rule-Provider优势在哪？",
+    "shortAnswer": "MRS采用编译好的二进制前缀树加载，几万条大陆IP/域名规则占用内存不到旧YAML文本模式的1/5，极大缓解软路由与安卓内存压力。",
+    "relatedArticleId": "TJ-106"
+  },
+  {
+    "faqId": "FAQ-096",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "sing-box 1.11+版本升级后原来的`inbound dns`嗅探配置怎么报错了？",
+    "shortAnswer": "1.11+彻底废弃旧版`inbound.sniff`等过时字段，统一迁移到`route.rules`下的动作规则`action: \"sniff\"`与`action: \"hijack-dns\"`（Rule Actions新语法）。",
+    "relatedArticleId": "TJ-107"
+  },
+  {
+    "faqId": "FAQ-097",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "如何设置URL-Test自动测速才不会因为每秒都在跳换IP把AI账号搞封？",
+    "shortAnswer": "禁用每分钟高频测速，把`interval`拉长至`1800`秒并将`tolerance`容差放宽至`50–100ms`，或者AI应用专门锁定手动固定区域策略组。",
+    "relatedArticleId": "TJ-110"
+  },
+  {
+    "faqId": "FAQ-098",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "Rule规则分流模式和Global全局代理模式日常必须用哪一个？",
+    "shortAnswer": "日常99%时间一律开Rule（规则模式），仅外网走节点而微信/淘宝/网银走直连；Global（全局模式）只用于极少数难配域名临时调试且用完立即切回。",
+    "relatedArticleId": "TJ-112"
+  },
+  {
+    "faqId": "FAQ-099",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "普通家庭用户有必要直接刷主路由实现全家科学上网吗？",
+    "shortAnswer": "不建议零基础刷主路由。主路由一旦规则错误或内核崩溃会造成全家人微信断网；优先各终端独立客户端，客厅设备可用电脑局域网或苹果TV原生App。",
+    "relatedArticleId": "TJ-099"
+  },
+  {
+    "faqId": "FAQ-100",
+    "topicGroup": "clients_and_subs",
+    "topicGroupLabel": "活跃客户端与订阅配置",
+    "question": "换新电脑或重装系统前，怎样一步打包保存本地修改过的分流规则？",
+    "shortAnswer": "在Clash Verge Rev设置中导出Profiles与全局覆写脚本(`Script/Merge YAML`)到加密本地U盘；iPhone小火箭则可启用iCloud加密备份同步配置。",
+    "relatedArticleId": "TJ-115"
+  },
+  {
+    "faqId": "FAQ-101",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "IEPL/IPLC专线与普通BGP中转机场，实际体验最大差距在哪？",
+    "shortAnswer": "普通公网中转经过墙体出境在晚高峰易遇严厉QoS与波动丢包；IEPL/IPLC经由合规跨境内网企业专线过境，晚高峰稳定度与抗抖动显著领先。",
+    "relatedArticleId": "TJ-116"
+  },
+  {
+    "faqId": "FAQ-102",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "VLESS Reality与传统Shadowsocks/Trojan比有什么进步？",
+    "shortAnswer": "Reality无需服务端购买真实域名与TLS证书即可伪装成高信誉境外大站TLS握手，极大削弱深度包检测识别特征同时维持高性能。",
+    "relatedArticleId": "TJ-118"
+  },
+  {
+    "faqId": "FAQ-103",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "打外服游戏和Discord语音为什么节点延迟很低却总是掉包断麦？",
+    "shortAnswer": "游戏和语音强烈依赖完整UDP转发与QUIC通行能力；很多低价机场只优化TCP网页并发而屏蔽了UDP或不支持Full Cone NAT，选购前需核对协议说明。",
+    "relatedArticleId": "TJ-120"
+  },
+  {
+    "faqId": "FAQ-104",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "测速显示延迟只有30ms为什么打开视频网站依然一直在转圈圈？",
+    "shortAnswer": "30ms大多测的是你到中转入口机（如广州/上海）的TCPing握手延迟，而非节点真正出海带宽拥挤情况；请以HTTP真实访问(`URL-Test`)测速为准。",
+    "relatedArticleId": "TJ-121"
+  },
+  {
+    "faqId": "FAQ-105",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "Windows开了Clash亮着运行绿灯，但浏览器还是打不开谷歌怎么查？",
+    "shortAnswer": "先按Win+R检查IE代理设置是否被浏览器插件劫持未开启`127.0.0.1:7897`，若装有360/QQ等国产浏览器内嵌VPN插件需全数关闭防止抢占端口。",
+    "relatedArticleId": "TJ-125"
+  },
+  {
+    "faqId": "FAQ-106",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "为什么强制退出或关掉Clash之后，整个电脑连国内网页微信都打不开了？",
+    "shortAnswer": "代理软件异常退出时未来得及撤销Windows系统代理配置导致所有流量仍死等已关闭的本地端口。打开Windows设置-网络-代理手动关闭即可恢复。",
+    "relatedArticleId": "TJ-126"
+  },
+  {
+    "faqId": "FAQ-107",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "打开TUN模式瞬间所有网页瘫痪或Clash直接闪退怎么办？",
+    "shortAnswer": "确认没有在安全软件中被拦下`Wintun.dll`驱动、同时没有运行企业ZeroTrust/校园VPN虚拟网卡抢路由，或先开启Service Mode再切换TUN。",
+    "relatedArticleId": "TJ-127"
+  },
+  {
+    "faqId": "FAQ-108",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "昨晚还好好的，Windows自动更新或Mac升至Sequoia后今天突然连不上外网？",
+    "shortAnswer": "系统大版本升级常重置本地网络扩展或虚拟网卡服务授权。Mac须在隐私与安全性重新放行系统扩展；Windows需重新以管理员授权安装Service Mode。",
+    "relatedArticleId": "TJ-128"
+  },
+  {
+    "faqId": "FAQ-109",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "iPhone小火箭右上角明明挂着VPN图标，Safari却打不开任何网页？",
+    "shortAnswer": "常因手机从Wi-Fi切至5G后VPN底层路由僵死或手机安装了冲突的“私人DNS/广告拦截描述文件”。先关掉其他VPN并在小火箭内重连或开启飞行模式10秒。",
+    "relatedArticleId": "TJ-129"
+  },
+  {
+    "faqId": "FAQ-110",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "点击更新订阅报错 `Failed to fetch`、404或SSL证书错误怎么救？",
+    "shortAnswer": "首先排查本机系统时间误差是否超过90秒（HTTPS/TLS校验强制依赖准确时间）；其次可能是机场老订阅主域名被阻断，需去官网发布页复制新域名链接。",
+    "relatedArticleId": "TJ-131"
+  },
+  {
+    "faqId": "FAQ-111",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "刚刚付完费续费成功，为什么节点提示“已过期”或拉不下来最新配置？",
+    "shortAnswer": "续费入账后订阅配置在客户端仍有旧缓存；在客户端重新点击刷新订阅并断开重连，或检查是否用了旧的已过期备用订阅地址。",
+    "relatedArticleId": "TJ-131"
+  },
+  {
+    "faqId": "FAQ-112",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "安卓手机导入一个带有三百多个节点的订阅后客户端直接卡死闪退？",
+    "shortAnswer": "大量节点同时做真连接并发测速与渲染图标耗尽老手机内存；在导入时使用只拉取核心港/日/新/美区域的精简过滤配置或更换v2rayNG轻量端。",
+    "relatedArticleId": "TJ-132"
+  },
+  {
+    "faqId": "FAQ-113",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "导入YAML配置提示 `Parse Error` 或旧版报不支持 `VLESS/Hysteria2` 是何原因？",
+    "shortAnswer": "`Parse Error`多因缩进空格误用了Tab制表符、冒号后缺空格或复制到了HTML网页代码；旧端报不支持则是因内核过老未包含Mihomo/sing-box新协议栈。",
+    "relatedArticleId": "TJ-133"
+  },
+  {
+    "faqId": "FAQ-114",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "所有节点全红显示 `Timeout` 时，怎么30秒分辨是自己断网还是机场崩溃？",
+    "shortAnswer": "第一步闭关代理直接访问百度测试本地宽带连通；第二步核对Windows系统时钟精确到分钟；第三步打开该机场官方公告频道查是否有维护推送。",
+    "relatedArticleId": "TJ-123"
+  },
+  {
+    "faqId": "FAQ-115",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "只挂了几分钟YouTube或打视频会频繁自动断流重连怎么排查？",
+    "shortAnswer": "多见于以下三点：①同账号超过并发IP限制被互相踢下线；②手机熄屏触发省电模式掐断后台网络；③单节点处于晚高峰丢包峰值需手动切线。",
+    "relatedArticleId": "TJ-137"
+  },
+  {
+    "faqId": "FAQ-116",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "为什么一开代理，连国内网站、支付宝和微信图片都加载变慢甚至转圈？",
+    "shortAnswer": "最常见于路由分流规则未成功加载或本地开启了全局模式，其次是安卓手机系统“私人DNS”设置了境外DoH与本地解析打架；检查是否位于Rule模式且关闭系统私人DNS。",
+    "relatedArticleId": "TJ-135"
+  },
+  {
+    "faqId": "FAQ-117",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "公司装了企业内网VPN（或学校SSL VPN），和机场代理软件冲突打架怎么办？",
+    "shortAnswer": "严禁同时开两套系统级TUN接管全部路由；应由企业VPN接管特定办公网段，或在代理软件内设置企业域名和内网IP段(`10.x/172.16.x/192.168.x`)强制直连。",
+    "relatedArticleId": "TJ-136"
+  },
+  {
+    "faqId": "FAQ-118",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "OpenWrt旁路由开启透明代理后，家中手机微信一直转圈或部分站超时？",
+    "shortAnswer": "核心根源通常在于主路由开启了IPv6导致部分App直走未被旁路由拦截的v6隧道，或DNS缓存闭环；尝试关闭LAN口IPv6广播通告与清理旁路由DNS劫持。",
+    "relatedArticleId": "TJ-140"
+  },
+  {
+    "faqId": "FAQ-119",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "如果机场官网突然彻底打不开且订阅失效，怎么把客户端现存能连的节点抢救备份？",
+    "shortAnswer": "立刻停止盲目覆盖点击更新订阅！先从软件配置文件夹(`profiles/*.yaml`本地缓存)直接复制出已有可用节点YAML备存，再启用自己的热备订阅顶替。",
+    "relatedArticleId": "TJ-141"
+  },
+  {
+    "faqId": "FAQ-120",
+    "topicGroup": "symptom_diagnostics",
+    "topicGroupLabel": "传输协议与3分钟症状排障",
+    "question": "看懂Clash或sing-box日志栏里的常见报错关键词有什么实战意义？",
+    "shortAnswer": "`context deadline exceeded/timeout`多属节点失联或本土墙阻断；`TLS handshake timeout`常见时间误差或端口干扰；`403/rejected`则是服务器鉴权/到期或并发封号。",
+    "relatedArticleId": "TJ-124"
+  },
+  {
+    "faqId": "FAQ-121",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "桌面端(Windows/macOS)没怎么看视频，为什么一晚上几十GB流量没了？",
+    "shortAnswer": "Windows Update自动下载系统升级、OneDrive/Dropbox大文件云盘同步、Steam游戏后台更新及Docker拉镜像在全局或TUN开启时会直接走代理瞬间吸干额度。",
+    "relatedArticleId": "TJ-142"
+  },
+  {
+    "faqId": "FAQ-122",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "手机端(iPhone/安卓)如何在不知不觉中被后台偷跑光机场月度配额？",
+    "shortAnswer": "iOS在Wi-Fi接入开启小火箭后若开启了全局/TUN，夜间充电时的iCloud整机备份与Google Photos高清原图上传极易静默走掉数十GB。",
+    "relatedArticleId": "TJ-143"
+  },
+  {
+    "faqId": "FAQ-123",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "怎么在Clash Verge Rev里精准揪出究竟是哪个软件在偷吃代理流量？",
+    "shortAnswer": "打开客户端左侧“连接 (Connections)”实时标签页，按已下载/上传字节量倒序排序，瞬间可见`svchost.exe`/`OneDrive.exe`等高耗流进程名并一键加黑直连。",
+    "relatedArticleId": "TJ-142"
+  },
+  {
+    "faqId": "FAQ-124",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "为什么机场后台面板统计我用了100GB，而我本地Clash连接统计只显示60GB？",
+    "shortAnswer": "四大差值来源：①节点倍率放大(如1.5x/2x倍率使100GB计为60GB×1.67)；②跨终端多手机共耗（电脑统计看不到手机消耗）；③重装系统清空本地记录；④重传开销。",
+    "relatedArticleId": "TJ-144"
+  },
+  {
+    "faqId": "FAQ-125",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "如果把客户端订阅更新设得频繁、还一直开启自动延迟测速，会偷跑海量流量吗？",
+    "shortAnswer": "拉取纯文本YAML和轻量HTTP URL-Test单次耗流通常仅几KB到几百KB，正常间隔不会耗光几十GB；一夜掉光几乎100%是后台大型媒体/网盘下载同步进程所致。",
+    "relatedArticleId": "TJ-145"
+  },
+  {
+    "faqId": "FAQ-126",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "触发机场面板“审计规则”导致封停或流量惩罚清零该怎么申诉？",
+    "shortAnswer": "常见误触源为挂载了BT/PT下载或企业邮箱发群信软件。立即强制退出对应软件后，截取纯本地正规办公记录、说明无意违规请求工单重置并添加强制直连规则。",
+    "relatedArticleId": "TJ-147"
+  },
+  {
+    "faqId": "FAQ-127",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "“设备数限制(3台)”与“同时在线并发IP限制(3个)”本质区别在哪？",
+    "shortAnswer": "设备数限制装软件设备数或订阅token调用；而并发IP限制考核同一时间窗口内（如5分钟）同时向服务器节点发起请求的**独立公网出口IP数量**。",
+    "relatedArticleId": "TJ-148"
+  },
+  {
+    "faqId": "FAQ-128",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "家里软路由（或公司同一局域网Wi-Fi下）3台电脑同时用机场，算几个出口IP？",
+    "shortAnswer": "由同一个家庭宽带出口向外并发连入节点，对机场服务器端来说通常全部源自同一个家庭公网IP，仅记为1个并发IP（旁路由汇总接入则必定只有1个IP）。",
+    "relatedArticleId": "TJ-149"
+  },
+  {
+    "faqId": "FAQ-129",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "为什么机场明明宣传“不限设备数”，我只开了一台手机和一台电脑却依然提示超限/验证失败？",
+    "shortAnswer": "几乎所有“不限设备”在后端均暗设有合理防滥用并发IP保护墙（例如禁止短时超过5–10个跨省跨基站IP并发）。手机在电梯间Wi-Fi与5G反复切换常短暂占用双出口IP。",
+    "relatedArticleId": "TJ-151"
+  },
+  {
+    "faqId": "FAQ-130",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "办公室电脑和家里NAS/电脑都同时开着挂机，怎样防止触发异地IP超限封号？",
+    "shortAnswer": "不在家时尽量退出电脑代理软件，或通过不同家低频热备订阅把公司机房与家庭挂机彻底拆开避免跨城双在线。",
+    "relatedArticleId": "TJ-151"
+  },
+  {
+    "faqId": "FAQ-131",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "手机、平板、电脑三台设备一起用，如何分开统计各自到底消耗了多少流量？",
+    "shortAnswer": "各端本地客户端各自均附带独立日志/流量图表；可在每月1号/结算周期日同时清零各端本地计数器做月度分机对账SOP。",
+    "relatedArticleId": "TJ-152"
+  },
+  {
+    "faqId": "FAQ-132",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "换了新手机忘了退出旧手机客户端导致一直占用名额，面板找不到“踢出设备”按钮怎么办？",
+    "shortAnswer": "直接登录机场用户中心点击**“重置订阅链接/Reset UUID”**！老手机缓存里的旧订阅Token在分钟级内失效，并发名额即刻安全释放。",
+    "relatedArticleId": "TJ-153"
+  },
+  {
+    "faqId": "FAQ-133",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "从Windows转向Mac苹果系统、或从安卓换到iPhone后怎么把自定义分流规则完整带走？",
+    "shortAnswer": "自定义YAML分流逻辑（Domain-Suffix/IP-CIDR组）完全跨内核复用，可用本地支持多格式规则整理工具导出并匹配为Stash/小火箭的Rule片段。",
+    "relatedArticleId": "TJ-154"
+  },
+  {
+    "faqId": "FAQ-134",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "家庭共计6台设备（路由器+手机+平板+电视盒）买哪种套餐最不会踩IP超限红线？",
+    "shortAnswer": "优先在客厅路由器侧收口统一出口IP（使全屋汇聚成1个出口IP），配合月流量至少200GB以上且无严苛低设备限制的稳定月付方案。",
+    "relatedArticleId": "TJ-155"
+  },
+  {
+    "faqId": "FAQ-135",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "每月只需花几分钟就能省下几十块钱的“月度代理流量审计SOP”怎么做？",
+    "shortAnswer": "每月末翻看面板已用比例（<30%准备下月降档）＋排查各客户端进程前5名流量榜把不必要的网盘与软件更新写进`DIRECT`。",
+    "relatedArticleId": "TJ-146"
+  },
+  {
+    "faqId": "FAQ-136",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "如何写出禁止Windows Update和OneDrive走Clash代理的覆写规则片段？",
+    "shortAnswer": "在Clash Verge Rev全局扩展配置(Merge/Script)中添加`PROCESS-NAME,OneDrive.exe,DIRECT`及Windows更新服务域名的直连规则至Rules最顶端。",
+    "relatedArticleId": "TJ-142"
+  },
+  {
+    "faqId": "FAQ-137",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "手机开着热备梯子做双订阅切换会不会引起同一机场的两个节点并发冲突？",
+    "shortAnswer": "双订阅切换（A家与B家之间切换）互不影响各自IP统计；切忌在同一机场下开着两款同端并发多线程连接超过限制阈值。",
+    "relatedArticleId": "TJ-150"
+  },
+  {
+    "faqId": "FAQ-138",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "为什么刚买完套餐一打开就提示“IP异常变动”被短暂锁定？",
+    "shortAnswer": "常见于购买前后自己同时开着另一款旧梯子导致下单IP与初次拉取订阅IP跨越多个国家，建议买前只保留国内直连环境操作。",
+    "relatedArticleId": "TJ-172"
+  },
+  {
+    "faqId": "FAQ-139",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "软路由和单终端各自客户端混用在家里会有什么副作用？",
+    "shortAnswer": "同一个内网设备如果既走旁路由透明代理又在本地开了Clash软件，会形成双层代理嵌套回环导致彻底断网且流量加倍扣分。",
+    "relatedArticleId": "TJ-149"
+  },
+  {
+    "faqId": "FAQ-140",
+    "topicGroup": "audits_and_devices",
+    "topicGroupLabel": "流量偷跑审计与多设备IP",
+    "question": "买“无限设备数量”机场真的能拿去微信群里拼单合租吗？",
+    "shortAnswer": "绝对不能。多地多运营商公网IP长期并存必被风控封停，一旦封号全组停服且违反条款不退费。",
+    "relatedArticleId": "TJ-170"
+  },
+  {
+    "faqId": "FAQ-141",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "机场TOS条款通常写的“虚拟商品一经售出概不退款”有例外情形吗？",
+    "shortAnswer": "有实际行业通行协商窗口：如刚买几小时内遭遇机场全节点大面积失效、实际套餐与宣传严重不符，部分合规运营方会在未超低用阈值时受理。",
+    "relatedArticleId": "TJ-156"
+  },
+  {
+    "faqId": "FAQ-142",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "买完套餐超过3天或已用超过5%流量，通常还能成功申请退款吗？",
+    "shortAnswer": "绝大多数支持售后的服务商会把“购买超3天”或“已用流量超5%–10%”设为自动拒绝门槛。试测前切勿一上来就看4K把流量烧超5%。",
+    "relatedArticleId": "TJ-157"
+  },
+  {
+    "faqId": "FAQ-143",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "申请退款时客服说“给你退回站内钱包余额”和“原路退回支付宝/USDT”有何区别？",
+    "shortAnswer": "退回站内钱包只能继续在这家机场买其他档位（如从包年降回备用包），无法提现成现金；原路退回才是真资金返还。",
+    "relatedArticleId": "TJ-158"
+  },
+  {
+    "faqId": "FAQ-144",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "退款被无故拒绝、或实际可用节点数与购买前承诺相差悬殊怎么维权留证？",
+    "shortAnswer": "第一时间保留订单截图、支付平台流水单号、购买时页面配置快照以及本地所有节点全部超时的完整日志时间线，按消费纠纷申诉流程协商沟通。",
+    "relatedArticleId": "TJ-159"
+  },
+  {
+    "faqId": "FAQ-145",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "节点全红完全连不上时，工单到底怎么写才能不被敷衍打发、秒获技术回复？",
+    "shortAnswer": "必附四要素：①购买套餐名称与截图；②本地当前时间、操作系统及客户端准确版本号；③已排查过直连正常与关闭系统代理无效的证据；④脱敏报错日志。",
+    "relatedArticleId": "TJ-161"
+  },
+  {
+    "faqId": "FAQ-146",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "向客服或网友发客户端错误日志求助前，如何防止把包含密钥的订阅链接泄漏出去？",
+    "shortAnswer": "绝对不可发送完整带有`?token=xxxx`字样的订阅URL以及节点服务器真实密码行！截图或粘贴日志前必须将Token串打码或替换为`REDACTED`。",
+    "relatedArticleId": "TJ-162"
+  },
+  {
+    "faqId": "FAQ-147",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "发了工单好几天客服没任何回音怎么办？怎么在买前看清运维透明度？",
+    "shortAnswer": "买前先检查网站公告页更新日期及是否有维护通知通道；长期静默断网且无历史维护日志记录、靠唯一单人临时客服维系的站点风险偏高。",
+    "relatedArticleId": "TJ-163"
+  },
+  {
+    "faqId": "FAQ-148",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "为什么本站坚决不制作点名具体品牌的“跑路机场黑名单”？",
+    "shortAnswer": "未经核实停服公告便点名具体仍在运行站点涉及不实商业指控与人为制造恐慌风险。我们改为提供通用客观高危信号自检表(`TJ-164`)供买家独立判断。",
+    "relatedArticleId": "TJ-164"
+  },
+  {
+    "faqId": "FAQ-149",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "如何靠客观自检识别一家服务商是否存在运营停摆前兆？",
+    "shortAnswer": "留意四大通用信号：超低多年付/终身包倾销现金流、官网高频更换主域且不提供防失联页、全线一半以上地区节点长期超时不修、工单超过72小时无人响应。",
+    "relatedArticleId": "TJ-164"
+  },
+  {
+    "faqId": "FAQ-150",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "遇到长期停摆失联超24小时怎么最快速度止损保护自己？",
+    "shortAnswer": "立即登录个人购买账本找备用热备机场导入替换；若绑定了常用主卡自动续费请马上去支付渠道取消代扣授权；并将泄漏过同密码的重要站改密。",
+    "relatedArticleId": "TJ-165"
+  },
+  {
+    "faqId": "FAQ-151",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "挂在电脑软件里挂BT/PT下载或电驴为什么一晚上账号直接被永封？",
+    "shortAnswer": "海外节点所在机房严厉查处版权侵权(DMCA)投诉，BT下载直穿节点的行为会瞬间招来机房封禁母鸡IP，服务商审计规则必定从严封号保服务器。",
+    "relatedArticleId": "TJ-171"
+  },
+  {
+    "faqId": "FAQ-152",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "购买机场用日常实名微信主邮箱和主力常用密码注册安全吗？",
+    "shortAnswer": "不推荐。建议建立专门用于边缘网络服务的独立别名邮箱（不关联真实身份证件名）和独立高强度随机密码，遵循最小暴露原则。",
+    "relatedArticleId": "TJ-168"
+  },
+  {
+    "faqId": "FAQ-153",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "什么是“闭源一键连接专属客户端”，它比开源Clash有哪些隐藏安全风险？",
+    "shortAnswer": "部分商家强推自编闭源EXE/APK一键包，用户无法审计其后台是否静默写入系统证书、绑定广告劫持甚至监控本地进程访问记录。",
+    "relatedArticleId": "TJ-169"
+  },
+  {
+    "faqId": "FAQ-154",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "为什么亚马逊、Shopify跨境电商独立站绝对不能用普通万人合租机场登录后台？",
+    "shortAnswer": "普通共享机场IP被数千名跨行业用户同时使用，极易因历史违章记录触发电商平台关联判罚与二审冻结；生产经营铺面务必要求合规独立的住宅/企业IP通道。",
+    "relatedArticleId": "TJ-175"
+  },
+  {
+    "faqId": "FAQ-155",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "外贸业务员只收发海外企业邮箱和聊WhatsApp，防账号风控最忌讳什么配置？",
+    "shortAnswer": "最忌讳开启客户端默认的“每300秒自动按最低延迟全局测速换IP”！一天内在港/日/美/新反复横跳IP必定引来风控验证，务必要锁定固定单国家节点。",
+    "relatedArticleId": "TJ-178"
+  },
+  {
+    "faqId": "FAQ-156",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "外贸公司同时既要连公司内网ERP系统又要收发海外开发信，开梯子就断ERP怎么设？",
+    "shortAnswer": "把公司内网办公IP网段（`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`）及内网企业域名全权强制加入最高优先级`DIRECT`规则组即可无缝共存。",
+    "relatedArticleId": "TJ-179"
+  },
+  {
+    "faqId": "FAQ-157",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "高校宿舍校园网经常需要802.1X或网页Portal认证，一连代理就掉认证断网怎么办？",
+    "shortAnswer": "由于代理软件接管了浏览器发往校网认证网关的保持心跳包！必须将校园网认证网关IP与全部`.edu.cn`校内域名设为强直连(`skip-proxy`/`DIRECT`)。",
+    "relatedArticleId": "TJ-182"
+  },
+  {
+    "faqId": "FAQ-158",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "程序员居家连着公司ZeroTrust VPN同时又要拉GitHub/Docker镜像与Claude Code如何分流？",
+    "shortAnswer": "调整Windows或Mac本地VPN虚拟网卡的路由跃点数(Metric)，避免两张虚拟网卡同时抢占默认网关`0.0.0.0/0`；并把`localhost`/`127.0.0.1`写入fake-ip排除池防Docker内网不通。",
+    "relatedArticleId": "TJ-189"
+  },
+  {
+    "faqId": "FAQ-159",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "不想给家里路由器刷梅林或OpenWrt固件，能让客厅Switch、PS5和Apple TV用上代理吗？",
+    "shortAnswer": "完全可以！Apple TV可直接安装原生tvOS版Stash或Shadowrocket；PS5与Switch只需开启PC/Mac同一局域网下的“允许局域网连接(Allow LAN)”并把主机网关DNS指回电脑内网IP。",
+    "relatedArticleId": "TJ-192"
+  },
+  {
+    "faqId": "FAQ-160",
+    "topicGroup": "rights_and_verticals",
+    "topicGroupLabel": "退款维权、防骗与垂直场景",
+    "question": "经常全国出差的商务党或5人以下小型设计团队怎么管理订阅最省钱安全？",
+    "shortAnswer": "低频出差采用不限时按量流量包做热备拒绝月租浪费；小型工作室切忌全员合买单一单人号，须由行政分账独立采购并留存交接冗余凭证，严守当地法律与机构网络合规政策。",
+    "relatedArticleId": "TJ-200"
+  }
+]

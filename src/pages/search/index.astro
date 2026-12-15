@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="全站检索工作台（200篇指南 / 20家服务商 / 160问 / 24图解）| 梯子推荐2027"
+  description="即时检索梯子推荐2027全站 200 篇规划文章、20 家核心品牌档案、160 条常见问题与 24 张架构图解。"
+  canonicalPath="/search/"
+  noindex={true}
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '站内检索' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">全站即时检索</h1>
+    <p class="tj-lead">纯本地静态索引查询（不外传任何搜索记录），支持关键词、品牌名、报错现象或价格词瞬间过滤。</p>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-card tj-stack">
+      <div class="tj-grid-2">
+        <div>
+          <label for="tj-search-input" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">输入关键词 / 报错症状 / 品牌名称</label>
+          <input id="tj-search-input" class="tj-input" type="search" placeholder="例如：环球梯、闪跃、退款、TUN、Shadowrocket、年付..." />
+        </div>
+        <div>
+          <label for="tj-search-type" style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:0.35rem;">结果类型筛选</label>
+          <select id="tj-search-type" class="tj-select">
+            <option value="all">全部条目 (404条)</option>
+            <option value="article">200篇规划指南</option>
+            <option value="provider">20家核心服务商</option>
+            <option value="faq">160条高频问答</option>
+            <option value="diagram">24张原理图解</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tj-search-meta" style="font-size:0.88rem;color:var(--tj-ink-secondary);">正在载入索引...</div>
+      <div id="tj-search-results" class="tj-stack"></div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('tj-search-input');
+      var typeSel = document.getElementById('tj-search-type');
+      var meta = document.getElementById('tj-search-meta');
+      var listEl = document.getElementById('tj-search-results');
+      if (!input || !typeSel || !meta || !listEl) return;
+
+      var items = [];
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('q')) input.value = params.get('q');
+
+      function render() {
+        var q = (input.value || '').trim().toLowerCase();
+        var t = typeSel.value;
+        var filtered = items.filter(function (it) {
+          if (t !== 'all' && it.type !== t) return false;
+          if (!q) return true;
+          var hay = (it.title + ' ' + it.summary + ' ' + it.categoryLabel + ' ' + (it.keywords || []).join(' ')).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        meta.textContent = '共匹配 ' + filtered.length + ' 条结果' + (filtered.length > 40 ? '（仅展示前 40 条，请继续细化关键词）' : '');
+        listEl.textContent = '';
+
+        filtered.slice(0, 40).forEach(function (it) {
+          var card = document.createElement('article');
+          card.className = 'tj-card';
+          card.style.padding = '0.85rem 1rem';
+          card.style.background = 'var(--tj-bg-canvas)';
+
+          var top = document.createElement('div');
+          top.style.fontSize = '0.78rem';
+          top.style.color = 'var(--tj-ink-muted)';
+          top.textContent = '[' + it.id + '] ' + it.categoryLabel;
+          card.appendChild(top);
+
+          var h = document.createElement('h2');
+          h.style.margin = '0.25rem 0';
+          h.style.fontSize = '1.02rem';
+          var a = document.createElement('a');
+          a.href = it.url;
+          a.textContent = it.title;
+          h.appendChild(a);
+          card.appendChild(h);
+
+          var p = document.createElement('p');
+          p.style.margin = '0';
+          p.style.fontSize = '0.86rem';
+          p.style.color = 'var(--tj-ink-secondary)';
+          p.textContent = it.summary;
+          card.appendChild(p);
+
+          listEl.appendChild(card);
+        });
+      }
+
+      fetch('/search-index.json')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          items = data.items || [];
+          render();
+        })
+        .catch(function () {
+          meta.textContent = '索引暂未加载，请刷新页面重试。';
+        });
+
+      input.addEventListener('input', render);
+      typeSel.addEventListener('change', render);
+    })();
+  </script>
+</BaseLayout>

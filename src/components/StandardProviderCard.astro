@@ -1,0 +1,53 @@
+---
+import type { Provider } from '../lib/schemas';
+import { formatCycleLabel } from '../lib/data';
+
+interface Props {
+  provider: Provider;
+}
+
+const { provider } = Astro.props;
+const hasAnnualTotal = provider.plans.some((pl) => pl.dataPeriod === 'annual_total');
+const hasPayg = provider.plans.some((pl) => pl.dataPeriod === 'lifetime_quota');
+const isAffPaused = provider.affiliateStatus === 'temporarily_paused_tls_error';
+---
+<article class="tj-card tj-stack" data-brand-card={provider.brandId} data-rank={String(provider.rank)}>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;">
+    <div>
+      <div class="tj-meta-row">
+        <span class="tj-badge tj-badge-neutral tj-num">第 {provider.rank} 名</span>
+        {provider.englishName && <span style="font-size:0.8rem;color:var(--tj-ink-muted);">{provider.englishName}</span>}
+      </div>
+      <h3 style="margin:0.35rem 0 0;font-size:1.12rem;">
+        <a href={`/providers/${provider.brandId}/`} style="color:var(--tj-ink-primary);">{provider.brandName}</a>
+      </h3>
+    </div>
+    <span class="tj-badge tj-badge-primary">{provider.lineTypeRaw}</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+    {provider.couponCode ? (
+      <span class="tj-badge tj-badge-verified">优惠码：{provider.couponCode}</span>
+    ) : (
+      <span class="tj-badge tj-badge-neutral">无优惠码 · 透明标价</span>
+    )}
+    {hasPayg && <span class="tj-badge tj-badge-primary">含一次性不限时包</span>}
+    {hasAnnualTotal && <span class="tj-badge tj-badge-danger">含整年总量年付</span>}
+  </div>
+
+  <div style="font-size:0.88rem;color:var(--tj-ink-secondary);border-top:1px solid var(--tj-border-hairline);padding-top:0.65rem;">
+    <div>最低月付门槛：<strong class="tj-num" style="color:var(--tj-ink-primary);">¥{provider.minMonthlyPrice}</strong> 起</div>
+    <div>核心快照收录：<span class="tj-num">{provider.plans.length}</span> 档（{provider.plans.slice(0, 2).map((pl) => `${pl.planName} ¥${pl.price}/${formatCycleLabel(pl.billingCycle)}`).join(' · ')}）</div>
+  </div>
+
+  <div class="tj-btn-row" style="margin-top:auto;">
+    <a class="tj-btn tj-btn-outline" href={`/providers/${provider.brandId}/`} style="flex:1 1 auto;">档位与条款</a>
+    {isAffPaused ? (
+      <button type="button" class="tj-btn tj-btn-outline" disabled aria-disabled="true" data-aff-paused="true" style="opacity:0.78;cursor:not-allowed;white-space:normal;text-align:left;line-height:1.35;font-size:0.82rem;">
+        推广入口暂时暂停，官方链接安全性及推广归因仍待核实。
+      </button>
+    ) : (
+      <a class="tj-btn tj-btn-primary" href={`/go/${provider.brandId}/`} rel="nofollow sponsored noopener">前往确认</a>
+    )}
+  </div>
+</article>

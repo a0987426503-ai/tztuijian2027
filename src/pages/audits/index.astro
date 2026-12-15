@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDirectoryList from '../../components/ArticleDirectoryList.astro';
+import { getArticlesByRoutePrefix } from '../../lib/data';
+
+const articles = getArticlesByRoutePrefix('/audits');
+---
+<BaseLayout
+  title="计费黑盒、分端流量审计与多设备并发治理（14篇） | 梯子推荐2027"
+  description="独立拆分桌面端与移动端偷跑审计，拆解面板统计高于本地 30%–100% 原因，全面理清设备数 vs 并发 IP 限制及换机解绑。"
+  canonicalPath="/audits/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题百科', href: '/topics/' }, { label: '审计与并发' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">计费黑盒、流量审计与多设备并发治理（{articles.length} 篇）</h1>
+    <p class="tj-lead">包含桌面端（Windows Update/OneDrive）与移动端（iCloud/小火箭）独立防偷跑指南，面板账目差异核对，以及 8 篇并发 IP 专题。</p>
+  </section>
+  <ArticleDirectoryList articles={articles} />
+</BaseLayout>

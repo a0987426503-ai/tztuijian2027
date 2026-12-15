@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllFaqs, getArticleById } from '../../lib/data';
+
+const faqs = getAllFaqs();
+const groups = Array.from(new Map(faqs.map((f) => [f.topicGroup, f.topicGroupLabel])).entries());
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.slice(0, 30).map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.shortAnswer
+    }
+  }))
+};
+---
+<BaseLayout
+  title="2027 买方高频 160 问精编（选型 / 12档 / 客户端 / 排障 / 维权）| 梯子推荐2027"
+  description="独立整理的 160 条高频实用问答，按八大真实买方与运维阶段归类直答，杜绝旧站千篇一律堆砌水问。"
+  canonicalPath="/faq/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '问答与图解', href: '/diagrams/' }, { label: '160问精编' }]}
+  extraJsonLd={faqJsonLd}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">2027 消费者与运维实操高频 160 问</h1>
+    <p class="tj-lead">全部 160 问按买前选型、环球梯 12 档口径、闪跃及 19 家对比、单 GB 算价、客户端、3 分钟排障、流量偷跑与退款维权精细分栏。</p>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-filter-bar" role="group" aria-label="按专题筛选问答">
+      <button type="button" class="tj-pill is-active" data-faq-group="all" aria-pressed="true">全部 ({faqs.length})</button>
+      {groups.map(([gid, glabel]) => (
+        <button type="button" class="tj-pill" data-faq-group={gid} aria-pressed="false">{glabel} (20)</button>
+      ))}
+    </div>
+
+    <div class="tj-stack" id="tj-faq-list">
+      {faqs.map((f) => {
+        const refArt = getArticleById(f.relatedArticleId);
+        return (
+          <details class="tj-faq-item" data-group={f.topicGroup}>
+            <summary>
+              <span><strong class="tj-mono" style="color:var(--tj-accent-primary);margin-right:0.35rem;">{f.faqId}</strong>{f.question}</span>
+              <span class="tj-badge tj-badge-neutral">{f.topicGroupLabel}</span>
+            </summary>
+            <p>{f.shortAnswer}</p>
+            {refArt && (
+              <p style="margin-top:0.5rem;font-size:0.84rem;">
+                延伸专题：<a href={refArt.url}>{refArt.title}</a>
+              </p>
+            )}
+          </details>
+        );
+      })}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('[data-faq-group]');
+      var items = document.querySelectorAll('#tj-faq-list .tj-faq-item');
+      if (!btns.length || !items.length) return;
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var g = btn.getAttribute('data-faq-group');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          items.forEach(function (it) {
+            it.style.display = (g === 'all' || it.getAttribute('data-group') === g) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

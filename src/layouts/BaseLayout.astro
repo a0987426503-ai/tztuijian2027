@@ -1,0 +1,256 @@
+---
+import '../styles/tokens.css';
+import '../styles/components.css';
+import { PRIMARY_NAV, FOOTER_NAV_LINKS, FOOTER_GOVERNANCE_LINKS } from '../lib/nav';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  extraJsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  breadcrumbs = [],
+  extraJsonLd
+} = Astro.props;
+
+const siteOrigin = 'https://tizituijian2027.mom';
+const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${siteOrigin}${normalizedPath}`;
+
+const baseGraph: Array<Record<string, unknown>> = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteOrigin}/#org`,
+    name: '梯子推荐2027',
+    url: siteOrigin,
+    logo: `${siteOrigin}/assets/logo-tj.svg`
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteOrigin}/#website`,
+    url: siteOrigin,
+    name: '梯子推荐2027',
+    publisher: { '@id': `${siteOrigin}/#org` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteOrigin}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string'
+    }
+  }
+];
+
+if (breadcrumbs.length > 0) {
+  baseGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.label,
+      item: b.href ? `${siteOrigin}${b.href}` : canonicalUrl
+    }))
+  });
+}
+
+if (extraJsonLd) {
+  if (Array.isArray(extraJsonLd)) {
+    baseGraph.push(...extraJsonLd);
+  } else {
+    baseGraph.push(extraJsonLd);
+  }
+}
+
+const jsonLdPayload = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': baseGraph
+});
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/assets/logo-tj.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="梯子推荐2027" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <script type="application/ld+json" set:html={jsonLdPayload} />
+  </head>
+  <body>
+    <a class="tj-skip-link" href="#main-content">跳至主要内容</a>
+
+    <header class="tj-header">
+      <div class="tj-container tj-header-inner">
+        <a class="tj-brand" href="/">
+          <img src="/assets/logo-tj.svg" alt="梯子推荐2027 标志" width="32" height="32" />
+          <span class="tj-brand-text">
+            <span class="tj-brand-name">梯子推荐 2027</span>
+            <span class="tj-brand-sub">买方选型与维权年鉴</span>
+          </span>
+        </a>
+
+        <nav class="tj-desktop-nav" aria-label="主导航">
+          {PRIMARY_NAV.map((item) => (
+            <div class="tj-nav-item">
+              <a
+                class="tj-nav-link"
+                href={item.href}
+                aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+              {item.children && (
+                <div class="tj-nav-dropdown">
+                  {item.children.map((sub) => (
+                    <a class="tj-dropdown-link" href={sub.href}>
+                      <strong>{sub.label}</strong>
+                      {sub.desc && <div style="font-size:0.78rem;color:var(--tj-ink-muted);margin-top:2px;">{sub.desc}</div>}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+
+        <div class="tj-header-actions">
+          <a class="tj-icon-btn" href="/search/" aria-label="站内检索">
+            <span>搜索</span>
+          </a>
+          <button
+            type="button"
+            class="tj-icon-btn tj-mobile-only"
+            id="tj-menu-open"
+            aria-label="打开菜单"
+            aria-expanded="false"
+            aria-controls="tj-mobile-drawer"
+          >
+            <span>菜单</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tj-drawer" id="tj-mobile-drawer" data-open="false" aria-hidden="true">
+      <div class="tj-drawer-panel" role="dialog" aria-label="移动端菜单">
+        <div class="tj-drawer-head">
+          <strong>全站导航目录</strong>
+          <button type="button" class="tj-drawer-close" id="tj-menu-close" aria-label="关闭菜单">✕</button>
+        </div>
+        <a class="tj-btn tj-btn-primary" href="/search/">检索 200 篇指南 / 20 家 / 160 问</a>
+        <div class="tj-drawer-group">
+          {PRIMARY_NAV.map((item) => (
+            <div style="margin-bottom:0.45rem;">
+              <a class="tj-drawer-link" href={item.href}>{item.label}</a>
+              {item.children && (
+                <div style="padding-left:0.85rem;border-left:2px solid var(--tj-border-hairline);">
+                  {item.children.map((sub) => (
+                    <a class="tj-drawer-link" style="font-size:0.88rem;color:var(--tj-ink-secondary);min-height:38px;" href={sub.href}>
+                      {sub.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        <a class="tj-drawer-link" href="/methodology/">评测口径与商业披露</a>
+      </div>
+    </div>
+
+    <main id="main-content" class="tj-main">
+      <div class="tj-container">
+        {breadcrumbs.length > 0 && (
+          <nav class="tj-breadcrumb" aria-label="面包屑导航">
+            {breadcrumbs.map((b, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {b.href ? <a href={b.href}>{b.label}</a> : <span>{b.label}</span>}
+              </>
+            ))}
+          </nav>
+        )}
+        <slot />
+      </div>
+    </main>
+
+    <footer class="tj-footer">
+      <div class="tj-container">
+        <div class="tj-footer-grid">
+          <div>
+            <h2>梯子推荐 2027（tizituijian2027.mom）</h2>
+            <p style="margin:0 0 0.65rem;font-size:0.86rem;line-height:1.6;">
+              独立整理的 2027 核心 20 家服务商定价与周期核查档案、单 GB 真实成本算价台及退款风控指南。
+            </p>
+            <p style="margin:0;font-size:0.8rem;color:#A8B2C1;">
+              商业披露：站内部分出口包含推广（AFF）追踪；合作关系不影响既定第 1 名主推规则与第 7 名及其余品牌顺位，所有未核实价格与 GB 字段均标记待核实，绝不虚构测速或解锁率。
+            </p>
+          </div>
+          <div>
+            <h2>实用功能入口</h2>
+            <ul>
+              {FOOTER_NAV_LINKS.map((l) => (
+                <li><a href={l.href}>{l.label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>口径与合规治理</h2>
+            <ul>
+              {FOOTER_GOVERNANCE_LINKS.map((l) => (
+                <li><a href={l.href}>{l.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="tj-footer-bottom">
+          <span>© 2027 梯子推荐2027 · 数据核对基准：2026-12-11 核心快照</span>
+          <span>严守本地网络合规与消费者知情边界</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var openBtn = document.getElementById('tj-menu-open');
+        var closeBtn = document.getElementById('tj-menu-close');
+        var drawer = document.getElementById('tj-mobile-drawer');
+        if (!openBtn || !closeBtn || !drawer) return;
+
+        function setOpen(state) {
+          drawer.setAttribute('data-open', state ? 'true' : 'false');
+          drawer.setAttribute('aria-hidden', state ? 'false' : 'true');
+          openBtn.setAttribute('aria-expanded', state ? 'true' : 'false');
+        }
+
+        openBtn.addEventListener('click', function () { setOpen(true); closeBtn.focus(); });
+        closeBtn.addEventListener('click', function () { setOpen(false); openBtn.focus(); });
+        drawer.addEventListener('click', function (e) { if (e.target === drawer) setOpen(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.getAttribute('data-open') === 'true') {
+            setOpen(false);
+            openBtn.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

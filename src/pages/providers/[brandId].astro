@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlanTable from '../../components/PlanTable.astro';
+import {
+  getProviders,
+  getHuanqiuti12Plans,
+  getShanyue6Plans,
+  getArticlesForBrand,
+  formatCycleLabel,
+  formatPeriodLabel
+} from '../../lib/data';
+import type { Provider } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  return getProviders().map((p) => ({
+    params: { brandId: p.brandId },
+    props: { provider: p }
+  }));
+}
+
+interface Props {
+  provider: Provider;
+}
+
+const { provider } = Astro.props;
+const isHq = provider.brandId === 'huanqiuti' && provider.rank === 1 && provider.isSpecialFeatured;
+const isSy = provider.brandId === 'shanyue' && provider.rank === 7;
+const isAffPaused = provider.affiliateStatus === 'temporarily_paused_tls_error';
+const hq12 = isHq ? getHuanqiuti12Plans() : null;
+const sy6 = isSy ? getShanyue6Plans() : null;
+const relatedArticles = getArticlesForBrand(provider.brandId);
+---
+<BaseLayout
+  title={`${provider.brandName}（第${provider.rank}名）2027套餐定价、优惠码与售后口径 | 梯子推荐2027`}
+  description={`${provider.brandName} 公开核验档案：第${provider.rank}名，月付¥${provider.minMonthlyPrice}起，共${provider.plans.length}款核心快照套餐，含完整待核实信息与买方选型建议。`}
+  canonicalPath={`/providers/${provider.brandId}/`}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '服务商库', href: '/providers/' },
+    { label: `${provider.brandName} (#${provider.rank})` }
+  ]}
+>
+  <section class="tj-section">
+    <div class={isHq ? 'tj-hero-featured' : 'tj-card'}>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <div class="tj-meta-row">
+          {isHq ? (
+            <span class="tj-featured-tag">第 1 名 · 全站唯一首席主推</span>
+          ) : (
+            <span class="tj-badge tj-badge-neutral tj-num">第 {provider.rank} 名 · 标准陈列档案</span>
+          )}
+          <span class="tj-badge tj-badge-primary">{provider.lineTypeRaw} · {provider.protocols.join(' / ')}</span>
+          {provider.launchedYear && <span class="tj-badge tj-badge-neutral">创办年份：{provider.launchedYear}</span>}
+        </div>
+        {isAffPaused ? (
+          <button type="button" class="tj-btn tj-btn-outline" disabled aria-disabled="true" data-aff-paused="true" style="opacity:0.78;cursor:not-allowed;white-space:normal;text-align:left;line-height:1.4;">
+            推广入口暂时暂停，官方链接安全性及推广归因仍待核实。
+          </button>
+        ) : (
+          <a class={isHq ? 'tj-btn tj-btn-featured' : 'tj-btn tj-btn-primary'} href={`/go/${provider.brandId}/`} rel="nofollow sponsored noopener">
+            前往官网核实 ({provider.couponCode ? `码：${provider.couponCode}` : '无优惠码'})
+          </a>
+        )}
+      </div>
+
+      {isAffPaused && (
+        <div class="tj-warning-box" style="margin-top:0.85rem;margin-bottom:0;" role="alert">
+          <strong>外链安全暂停说明：</strong>
+          <span>推广入口暂时暂停，官方链接安全性及推广归因仍待核实。（原故障历史域 <code>nasitj.wavenetttt.sbs</code> 证书不匹配，已停用直跳出口）</span>
+        </div>
+      )}
+
+      <h1 class="tj-h1" style="margin-top:0.75rem;">
+        {provider.brandName}
+        {provider.englishName && <span style="font-size:1rem;font-weight:500;color:var(--tj-ink-muted);margin-left:0.4rem;">({provider.englishName})</span>}
+      </h1>
+
+      <div class="tj-grid-4" style="margin-top:0.85rem;">
+        <div style="background:var(--tj-bg-canvas);padding:0.7rem;border-radius:var(--tj-radius-sm);">
+          <div style="font-size:0.78rem;color:var(--tj-ink-muted);">最低月付门槛</div>
+          <div class="tj-num" style="font-weight:700;font-size:1.1rem;">¥{provider.minMonthlyPrice}</div>
+        </div>
+        <div style="background:var(--tj-bg-canvas);padding:0.7rem;border-radius:var(--tj-radius-sm);">
+          <div style="font-size:0.78rem;color:var(--tj-ink-muted);">优惠码与状态</div>
+          <div class="tj-mono" style="font-weight:700;">{provider.couponCode ?? '无'} · {(provider.couponVerificationStatus === 'no_coupon' || provider.couponVerificationStatus === 'none' || !provider.couponCode) ? '直接定价' : '快照已录'}</div>
+        </div>
+        <div style="background:var(--tj-bg-canvas);padding:0.7rem;border-radius:var(--tj-radius-sm);">
+          <div style="font-size:0.78rem;color:var(--tj-ink-muted);">非 AFF 纯净域名</div>
+          <div>
+            {provider.officialWebsite ? (
+              <a href={provider.officialWebsite} rel="noopener noreferrer" target="_blank">{provider.officialWebsite}</a>
+            ) : (
+              <span class="tj-badge tj-badge-pending">待人工核实</span>
+            )}
+          </div>
+        </div>
+        <div style="background:var(--tj-bg-canvas);padding:0.7rem;border-radius:var(--tj-radius-sm);">
+          <div style="font-size:0.78rem;color:var(--tj-ink-muted);">最近审计日</div>
+          <div class="tj-mono">{provider.lastVerifiedAt}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {isHq && hq12 && (
+    <section class="tj-section">
+      <div class="tj-section-head">
+        <div>
+          <h2 class="tj-section-title">环球梯官网 12 档动态价位专项审计表（含待核实标记）</h2>
+          <p class="tj-section-desc">完整列出官网可辨认 12 档价位；未获真实面板配额证据的 ¥15、¥99 与 8 档 GB 严守待核实规范绝不猜测填充。</p>
+        </div>
+      </div>
+      <div class="tj-table-wrap">
+        <table class="tj-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>档位名称</th>
+              <th>价格</th>
+              <th>流量配额 (GB)</th>
+              <th>计费周期</th>
+              <th>审计与核实说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {hq12.tiers.map((t) => {
+              const isTierPending = t.planName === null || t.dataGb === null || t.billingCycle === null || t.quotaStatus === 'pending_verification';
+              return (
+                <tr>
+                  <td class="tj-num">#{t.tierIndex}</td>
+                  <td>{t.planName ?? <span class="tj-badge tj-badge-pending">待人工核实名称 (pending_verification)</span>}</td>
+                  <td class="tj-num"><strong>¥{t.price}</strong></td>
+                  <td class="tj-num">
+                    {t.dataGb !== null ? (
+                      <>
+                        <span>{t.dataGb} GB</span>
+                        {t.quotaStatus === 'conflicting' && (
+                          <div style="font-size:0.76rem;color:var(--tj-accent-danger);margin-top:2px;">
+                            {t.quotaDisplay ?? '120GB 历史快照，另有 110GB 旧记录（冲突待核）'}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <span class="tj-badge tj-badge-pending">待核实 GB (pending_verification)</span>
+                    )}
+                  </td>
+                  <td>
+                    {t.billingCycle !== null ? (
+                      <span>{t.billingCycleDisplay ?? formatCycleLabel(t.billingCycle)}</span>
+                    ) : (
+                      <span class="tj-badge tj-badge-pending">待核实周期 (pending_verification)</span>
+                    )}
+                  </td>
+                  <td style="font-size:0.84rem;color:var(--tj-ink-secondary);">
+                    <div>{t.conflictsAndPending ?? t.auditNote ?? '参考历史与截图记录'}</div>
+                    {isTierPending && (
+                      <div style="margin-top:0.2rem;">
+                        <code class="tj-mono" style="font-size:0.74rem;">pending_verification</code>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {isSy && sy6 && (
+    <section class="tj-section">
+      <div class="tj-section-head">
+        <div>
+          <h2 class="tj-section-title">闪跃全六档官方套餐核对表（第 7 名标准档案）</h2>
+          <p class="tj-section-desc">含用户核实与最新快照吻合的全六档配置；请注意“跃迁 Warp”属于整年总量包（annual_total），不同于按月重置的“闪跃年付版”。</p>
+        </div>
+      </div>
+      <div class="tj-table-wrap">
+        <table class="tj-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>标价</th>
+              <th>流量配额</th>
+              <th>计费周期与规则</th>
+              <th>数据来源确认</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sy6.plans.map((p) => (
+              <tr>
+                <td><strong>{p.planName}</strong></td>
+                <td class="tj-num"><strong>¥{p.price}</strong></td>
+                <td class="tj-num">{p.dataGb === 1024 ? '1 TB (1024 GB)' : `${p.dataGb} GB`}</td>
+                <td>
+                  <span>{p.billingCycleDisplay} · </span>
+                  {p.dataPeriod === 'annual_total' ? (
+                    <span class="tj-badge tj-badge-danger">{formatPeriodLabel(p.dataPeriod)}</span>
+                  ) : (
+                    <span class="tj-badge tj-badge-neutral">{formatPeriodLabel(p.dataPeriod)}</span>
+                  )}
+                </td>
+                <td><span class="tj-badge tj-badge-verified">已核对一致</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section class="tj-section">
+    <h2 class="tj-section-title" style="margin-bottom:0.75rem;">核心快照套餐台账（{provider.plans.length} 档）</h2>
+    <PlanTable plans={provider.plans} caption={`${provider.brandName} 核心结构化套餐表`} />
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-grid-2">
+      <div class="tj-card">
+        <h2 style="margin:0 0 0.65rem;font-size:1.08rem;">待人工核实与透明提示字段</h2>
+        <ul style="margin:0;padding-left:1.25rem;color:var(--tj-ink-secondary);font-size:0.9rem;">
+          {provider.unverifiedInfo.map((u) => <li>{u}</li>)}
+        </ul>
+      </div>
+      <div class="tj-card">
+        <h2 style="margin:0 0 0.65rem;font-size:1.08rem;">数据来源与历史血缘</h2>
+        <p style="margin:0 0 0.5rem;font-size:0.9rem;color:var(--tj-ink-secondary);">{provider.dataSource}</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--tj-ink-muted);">
+          优惠码核销参考：{provider.couponBenefit ?? '以官网结算页实测显示为准'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {relatedArticles.length > 0 && (
+    <section class="tj-section">
+      <h2 class="tj-section-title" style="margin-bottom:0.75rem;">本品牌专属深度规划指南（{relatedArticles.length} 篇）</h2>
+      <div class="tj-grid-2">
+        {relatedArticles.map((art) => (
+          <article class="tj-card tj-stack">
+            <div class="tj-meta-row">
+              <span class="tj-mono" style="font-size:0.78rem;color:var(--tj-ink-muted);">{art.articleId}</span>
+              <span class="tj-badge tj-badge-neutral">{art.primarySearchIntent}</span>
+            </div>
+            <h3 style="margin:0;font-size:1rem;">
+              <a href={art.url}>{art.title}</a>
+            </h3>
+            <p style="margin:0;font-size:0.86rem;color:var(--tj-ink-secondary);">{art.userNeed}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

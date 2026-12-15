@@ -1,0 +1,41 @@
+{
+  "name": "tizituijian2027-mom",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "梯子推荐2027 (tizituijian2027.mom) — 独立买方选型、算价与消费维权工程架构",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "tsc --noEmit",
+    "verify:core": "node scripts/verify-core-integrity.mjs",
+    "verify:articles": "node scripts/verify-articles-keywords.mjs",
+    "verify:baseline": "node scripts/verify-articles-baseline.mjs",
+    "verify:seo": "node scripts/verify-seo-links.mjs",
+    "verify:security": "node scripts/verify-security.mjs",
+    "verify:disclosure": "node scripts/verify-disclosure-and-rules.mjs",
+    "verify:originality": "node scripts/verify-originality.mjs",
+    "verify:conversion": "node scripts/verify-conversion-and-404.mjs",
+    "verify:task03a": "node scripts/verify-task03a.mjs",
+    "verify:task03b": "node scripts/verify-task03b.mjs",
+    "verify:task03c": "node scripts/verify-task03c.mjs",
+    "verify:task03d": "node scripts/verify-task03d.mjs",
+    "verify:task03e": "node scripts/verify-task03e.mjs",
+    "verify:task03f": "node scripts/verify-task03f.mjs",
+    "verify:task03g": "node scripts/verify-task03g.mjs",
+    "verify:task04c1": "node scripts/verify-task04c1.mjs",
+    "qa:browser": "node scripts/qa-browser-audit.mjs",
+    "verify:all": "node scripts/verify-all.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProviders, getKeywordStats } from '../../lib/data';
+
+const providers = getProviders();
+const kwStats = getKeywordStats();
+---
+<BaseLayout
+  title="数据修订记录与待核实字段台账 | 梯子推荐2027"
+  description="公开追踪核心 20 家数据来源快照、环球梯 12 档待核实清单、¥19 120GB/110GB 冲突说明及 3 条正当未分配关键词原因。"
+  canonicalPath="/changelog/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '数据修订与待核实台账' }]}
+>
+  <article class="tj-article-body" style="max-width:900px;margin-inline:auto;">
+    <h1 class="tj-h1">核心数据修订记录与待核实透明度台账</h1>
+
+    <h2>一、已知口径差异与待核实项</h2>
+    <ul>
+      <li><strong>环球梯（#1）官网 12 档差异</strong>：截图价位序列 12 档中，<code>¥15</code> 与 <code>¥99</code>（历史百科为 ¥86 随行包）及 8 档精确 GB 仍处于 <code>pending_verification</code>；<code>¥19</code> 档同时记载了 120GB 核心 JSON 与 110GB 旧文差异。</li>
+      <li><strong>闪跃（#7）6 档统一对齐</strong>：全面同步用户核对与最新历史结构一致的 6 档套餐（含跃迁 Warp ¥134 <code>annual_total</code> 1TB 警示标注）。</li>
+      <li><strong>其余 19 家纯净官网域名与实时优惠折扣</strong>：除光速云已有公开主域外，其余 19 家非 AFF 纯净主域名及 14 枚优惠码结算实时抵扣率标记待实测复核。</li>
+    </ul>
+
+    <h2>二、3 条正当保留未分配关键词说明（不强行编造凑数）</h2>
+    <ul>
+      {kwStats.unassignedKeywords.map((u: { keywordId: string; keyword: string; reason: string }) => (
+        <li>
+          <code class="tj-mono">{u.keywordId}</code> <strong>「{u.keyword}」</strong>：{u.reason}
+        </li>
+      ))}
+    </ul>
+
+    <h2>三、20 家基础快照建档核验状态</h2>
+    <p>当前共锁止 {providers.length} 家品牌、{providers.reduce((s, p) => s + p.plans.length, 0)} 款核心结构化套餐、200 篇独立选题架构与 651 条可追溯原始关键词。</p>
+  </article>
+</BaseLayout>

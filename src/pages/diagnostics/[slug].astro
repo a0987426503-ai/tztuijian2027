@@ -1,0 +1,15 @@
+---
+import ArticlePlanningDetail from '../../components/ArticlePlanningDetail.astro';
+import { getArticlesByRoutePrefix } from '../../lib/data';
+import type { ArticlePlanning } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  return getArticlesByRoutePrefix('/diagnostics').map((a) => ({
+    params: { slug: a.slug },
+    props: { article: a }
+  }));
+}
+interface Props { article: ArticlePlanning; }
+const { article } = Astro.props;
+---
+<ArticlePlanningDetail article={article} pillarTitle="协议与排障" pillarHref="/diagnostics/" />

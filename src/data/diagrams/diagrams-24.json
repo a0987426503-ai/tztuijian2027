@@ -1,0 +1,289 @@
+[
+  {
+    "diagramId": "DIAG-01",
+    "group": "billing_math",
+    "groupLabel": "消费计算与计费周期模型",
+    "title": "单GB有效真实成本四维拆分公式图",
+    "caption": "解析标称单价、节点倍率、月末清零浪费与优惠折扣如何决定实际单GB支出",
+    "altText": "单GB有效真实成本四维拆分公式图 — 解析标称单价、节点倍率、月末清零浪费与优惠折扣如何决定实际单GB支出",
+    "relatedArticleIds": [
+      "TJ-008",
+      "TJ-012"
+    ]
+  },
+  {
+    "diagramId": "DIAG-02",
+    "group": "billing_math",
+    "groupLabel": "消费计算与计费周期模型",
+    "title": "自然月1日固定清零 vs 购买日30天滚动对比图",
+    "caption": "展示25号下单在两种计费制度下首月可用天数巨大落差",
+    "altText": "自然月1日固定清零 vs 购买日30天滚动对比图 — 展示25号下单在两种计费制度下首月可用天数巨大落差",
+    "relatedArticleIds": [
+      "TJ-011"
+    ]
+  },
+  {
+    "diagramId": "DIAG-03",
+    "group": "billing_math",
+    "groupLabel": "消费计算与计费周期模型",
+    "title": "annual_total整年总量与按月重置年付消耗曲线图",
+    "caption": "直观揭露灵动云99/暮光109/闪跃134等整年总量包在第2–4个月断流风险",
+    "altText": "annual_total整年总量与按月重置年付消耗曲线图 — 直观揭露灵动云99/暮光109/闪跃134等整年总量包在第2–4个月断流风险",
+    "relatedArticleIds": [
+      "TJ-006",
+      "TJ-031"
+    ]
+  },
+  {
+    "diagramId": "DIAG-04",
+    "group": "billing_math",
+    "groupLabel": "消费计算与计费周期模型",
+    "title": "月付 vs 年付回本盈亏临界月份与跑路折旧模型",
+    "caption": "标注第6个月盈亏平衡交叉点与提前停服剩余沉没成本",
+    "altText": "月付 vs 年付回本盈亏临界月份与跑路折旧模型 — 标注第6个月盈亏平衡交叉点与提前停服剩余沉没成本",
+    "relatedArticleIds": [
+      "TJ-009",
+      "TJ-166"
+    ]
+  },
+  {
+    "diagramId": "DIAG-05",
+    "group": "billing_math",
+    "groupLabel": "消费计算与计费周期模型",
+    "title": "核心20家入门月付门槛与流量梯队分布图",
+    "caption": "客观对标¥8至¥30区间20家起步门槛及#1环球梯/闪跃定位",
+    "altText": "核心20家入门月付门槛与流量梯队分布图 — 客观对标¥8至¥30区间20家起步门槛及#1环球梯/闪跃定位",
+    "relatedArticleIds": [
+      "TJ-001",
+      "TJ-003"
+    ]
+  },
+  {
+    "diagramId": "DIAG-06",
+    "group": "billing_math",
+    "groupLabel": "消费计算与计费周期模型",
+    "title": "6家一次性不限时流量包保活边界与总价对照图",
+    "caption": "比对¥169至¥239不限时包与180天零使用保活条款风险",
+    "altText": "6家一次性不限时流量包保活边界与总价对照图 — 比对¥169至¥239不限时包与180天零使用保活条款风险",
+    "relatedArticleIds": [
+      "TJ-007",
+      "TJ-199"
+    ]
+  },
+  {
+    "diagramId": "DIAG-07",
+    "group": "clients_protocols",
+    "groupLabel": "客户端架构与传输协议原理",
+    "title": "System Proxy、Service Mode与TUN模式三层接管边界图",
+    "caption": "清晰展示浏览器、终端CLI、游戏进程在不同接管层下的流量路径",
+    "altText": "System Proxy、Service Mode与TUN模式三层接管边界图 — 清晰展示浏览器、终端CLI、游戏进程在不同接管层下的流量路径",
+    "relatedArticleIds": [
+      "TJ-090",
+      "TJ-127"
+    ]
+  },
+  {
+    "diagramId": "DIAG-08",
+    "group": "clients_protocols",
+    "groupLabel": "客户端架构与传输协议原理",
+    "title": "Fake-IP与Redir-Host解析时序与局域网兼容对比图",
+    "caption": "解释为何Fake-IP响应快一步而内网调试/NAS直连推荐Redir-Host",
+    "altText": "Fake-IP与Redir-Host解析时序与局域网兼容对比图 — 解释为何Fake-IP响应快一步而内网调试/NAS直连推荐Redir-Host",
+    "relatedArticleIds": [
+      "TJ-109",
+      "TJ-190"
+    ]
+  },
+  {
+    "diagramId": "DIAG-09",
+    "group": "clients_protocols",
+    "groupLabel": "客户端架构与传输协议原理",
+    "title": "1主1备异构订阅Fallback自动故障切换链路图",
+    "caption": "展示如何把主力月付订阅与不限时备用订阅合入Clash统一故障切换组",
+    "altText": "1主1备异构订阅Fallback自动故障切换链路图 — 展示如何把主力月付订阅与不限时备用订阅合入Clash统一故障切换组",
+    "relatedArticleIds": [
+      "TJ-015",
+      "TJ-113"
+    ]
+  },
+  {
+    "diagramId": "DIAG-10",
+    "group": "clients_protocols",
+    "groupLabel": "客户端架构与传输协议原理",
+    "title": "IEPL/IPLC跨境内网专线 vs 公网BGP中转路由对比图",
+    "caption": "剖析晚20:00–23:00高峰期绕开出口拥堵的物理通道本质区别",
+    "altText": "IEPL/IPLC跨境内网专线 vs 公网BGP中转路由对比图 — 剖析晚20:00–23:00高峰期绕开出口拥堵的物理通道本质区别",
+    "relatedArticleIds": [
+      "TJ-116",
+      "TJ-117"
+    ]
+  },
+  {
+    "diagramId": "DIAG-11",
+    "group": "clients_protocols",
+    "groupLabel": "客户端架构与传输协议原理",
+    "title": "HTTP真连接URL-Test与TCPing延迟测量欺骗机制图",
+    "caption": "说明30ms中转假低Ping与实际打开网页转圈圈的原理落差",
+    "altText": "HTTP真连接URL-Test与TCPing延迟测量欺骗机制图 — 说明30ms中转假低Ping与实际打开网页转圈圈的原理落差",
+    "relatedArticleIds": [
+      "TJ-110",
+      "TJ-121"
+    ]
+  },
+  {
+    "diagramId": "DIAG-12",
+    "group": "clients_protocols",
+    "groupLabel": "客户端架构与传输协议原理",
+    "title": "Mihomo MRS二进制规则树 vs 传统文本Rule-Provider内存对比",
+    "caption": "展示海量规则集在路由与移动端内存占用的代际降幅",
+    "altText": "Mihomo MRS二进制规则树 vs 传统文本Rule-Provider内存对比 — 展示海量规则集在路由与移动端内存占用的代际降幅",
+    "relatedArticleIds": [
+      "TJ-106",
+      "TJ-107"
+    ]
+  },
+  {
+    "diagramId": "DIAG-13",
+    "group": "traffic_devices",
+    "groupLabel": "流量审计与多设备并发风控",
+    "title": "桌面端夜班偷跑(Windows Update/OneDrive/Docker)拦截图",
+    "caption": "示范如何使用PROCESS-NAME覆写把大流量同步进程踢回DIRECT",
+    "altText": "桌面端夜班偷跑(Windows Update/OneDrive/Docker)拦截图 — 示范如何使用PROCESS-NAME覆写把大流量同步进程踢回DIRECT",
+    "relatedArticleIds": [
+      "TJ-142",
+      "TJ-189"
+    ]
+  },
+  {
+    "diagramId": "DIAG-14",
+    "group": "traffic_devices",
+    "groupLabel": "流量审计与多设备并发风控",
+    "title": "移动端夜间iCloud整机备份静默吸流原理与截流方案",
+    "caption": "区分蜂窝切换与充电Wi-Fi环境下小火箭防漏流规避路径",
+    "altText": "移动端夜间iCloud整机备份静默吸流原理与截流方案 — 区分蜂窝切换与充电Wi-Fi环境下小火箭防漏流规避路径",
+    "relatedArticleIds": [
+      "TJ-143"
+    ]
+  },
+  {
+    "diagramId": "DIAG-15",
+    "group": "traffic_devices",
+    "groupLabel": "流量审计与多设备并发风控",
+    "title": "机场面板已用100GB vs 本地客户端仅60GB差值拆解图",
+    "caption": "四合一还原倍率放大、多端统计隔离与UDP握手丢包开销",
+    "altText": "机场面板已用100GB vs 本地客户端仅60GB差值拆解图 — 四合一还原倍率放大、多端统计隔离与UDP握手丢包开销",
+    "relatedArticleIds": [
+      "TJ-144"
+    ]
+  },
+  {
+    "diagramId": "DIAG-16",
+    "group": "traffic_devices",
+    "groupLabel": "流量审计与多设备并发风控",
+    "title": "设备总数限制 vs 并发出口IP窗口风控机制对比图",
+    "caption": "图解面板后台5分钟滑动时间窗口下的多IP统计触发红线",
+    "altText": "设备总数限制 vs 并发出口IP窗口风控机制对比图 — 图解面板后台5分钟滑动时间窗口下的多IP统计触发红线",
+    "relatedArticleIds": [
+      "TJ-148",
+      "TJ-151"
+    ]
+  },
+  {
+    "diagramId": "DIAG-17",
+    "group": "traffic_devices",
+    "groupLabel": "流量审计与多设备并发风控",
+    "title": "家庭局域网多电脑独立端 vs 软路由NAT汇聚单出口对比图",
+    "caption": "回答同屋三台设备共连是否算1个出口IP的拓扑疑问",
+    "altText": "家庭局域网多电脑独立端 vs 软路由NAT汇聚单出口对比图 — 回答同屋三台设备共连是否算1个出口IP的拓扑疑问",
+    "relatedArticleIds": [
+      "TJ-149",
+      "TJ-155"
+    ]
+  },
+  {
+    "diagramId": "DIAG-18",
+    "group": "traffic_devices",
+    "groupLabel": "流量审计与多设备并发风控",
+    "title": "手机Wi-Fi与5G切换瞬时并发双IP及重置UUID解绑示意图",
+    "caption": "展示换新手机未退出时重置订阅链接如何秒级切断旧端占用",
+    "altText": "手机Wi-Fi与5G切换瞬时并发双IP及重置UUID解绑示意图 — 展示换新手机未退出时重置订阅链接如何秒级切断旧端占用",
+    "relatedArticleIds": [
+      "TJ-150",
+      "TJ-153"
+    ]
+  },
+  {
+    "diagramId": "DIAG-19",
+    "group": "rights_scenarios",
+    "groupLabel": "退款维权工单与垂直隔离架构",
+    "title": "机场退款“超3天/超5%流量”边界及原路退与钱包对比决策树",
+    "caption": "梳理下单试测期、TOS虚拟商品例外与失败取证申诉闭环",
+    "altText": "机场退款“超3天/超5%流量”边界及原路退与钱包对比决策树 — 梳理下单试测期、TOS虚拟商品例外与失败取证申诉闭环",
+    "relatedArticleIds": [
+      "TJ-156",
+      "TJ-157",
+      "TJ-158"
+    ]
+  },
+  {
+    "diagramId": "DIAG-20",
+    "group": "rights_scenarios",
+    "groupLabel": "退款维权工单与垂直隔离架构",
+    "title": "提交故障工单前订阅URL与敏感Token脱敏遮罩对照图",
+    "caption": "严防用户将含有密钥的参数原样截图泄露给未知排查方",
+    "altText": "提交故障工单前订阅URL与敏感Token脱敏遮罩对照图 — 严防用户将含有密钥的参数原样截图泄露给未知排查方",
+    "relatedArticleIds": [
+      "TJ-161",
+      "TJ-162"
+    ]
+  },
+  {
+    "diagramId": "DIAG-21",
+    "group": "rights_scenarios",
+    "groupLabel": "退款维权工单与垂直隔离架构",
+    "title": "通用高危运营前兆信号四象限自检评分表（非品牌点名）",
+    "caption": "以现金流超低长期包、维护公告停摆等客观特征实现不造谣自检",
+    "altText": "通用高危运营前兆信号四象限自检评分表（非品牌点名） — 以现金流超低长期包、维护公告停摆等客观特征实现不造谣自检",
+    "relatedArticleIds": [
+      "TJ-164",
+      "TJ-165"
+    ]
+  },
+  {
+    "diagramId": "DIAG-22",
+    "group": "rights_scenarios",
+    "groupLabel": "退款维权工单与垂直隔离架构",
+    "title": "跨境电商独立住宅IP隔离 vs 外贸邮件ERP共存分流双模图",
+    "caption": "严格区隔多账号防二审关联环境与普通外贸企业办公内网共存",
+    "altText": "跨境电商独立住宅IP隔离 vs 外贸邮件ERP共存分流双模图 — 严格区隔多账号防二审关联环境与普通外贸企业办公内网共存",
+    "relatedArticleIds": [
+      "TJ-175",
+      "TJ-178",
+      "TJ-179"
+    ]
+  },
+  {
+    "diagramId": "DIAG-23",
+    "group": "rights_scenarios",
+    "groupLabel": "退款维权工单与垂直隔离架构",
+    "title": "高校宿舍802.1X/Web认证防断连直连教育网白名单回路图",
+    "caption": "演示`.edu.cn`与认证网关强走直连避免周期性踢下线方法",
+    "altText": "高校宿舍802.1X/Web认证防断连直连教育网白名单回路图 — 演示`.edu.cn`与认证网关强走直连避免周期性踢下线方法",
+    "relatedArticleIds": [
+      "TJ-181",
+      "TJ-182"
+    ]
+  },
+  {
+    "diagramId": "DIAG-24",
+    "group": "rights_scenarios",
+    "groupLabel": "退款维权工单与垂直隔离架构",
+    "title": "免刷家用路由器：PC局域网Allow LAN共享与NAS直连避坑图",
+    "caption": "让Apple TV/PS5共享上网且让NAS下载器100%绕过代理池",
+    "altText": "免刷家用路由器：PC局域网Allow LAN共享与NAS直连避坑图 — 让Apple TV/PS5共享上网且让NAS下载器100%绕过代理池",
+    "relatedArticleIds": [
+      "TJ-192",
+      "TJ-194"
+    ]
+  }
+]

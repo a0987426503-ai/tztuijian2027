@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDirectoryList from '../../components/ArticleDirectoryList.astro';
+import { getArticlesByRoutePrefix } from '../../lib/data';
+
+const articles = getArticlesByRoutePrefix('/rights');
+---
+<BaseLayout
+  title="退款维权、工单脱敏与消费者风控档案（19篇） | 梯子推荐2027"
+  description="全面填补历史空白：8篇独立退款条件与工单撰写取证指南 + 11篇通用高危信号自检表、订阅防泄漏与安全买方账本。"
+  canonicalPath="/rights/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题百科', href: '/topics/' }, { label: '退款与风控' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">退款维权、工单规范与消费者风控档案（{articles.length} 篇）</h1>
+    <p class="tj-lead">涵盖 3 天/5% 流量退款边界、原路退回与站内钱包区别、脱敏日志工单模板，以及不制造品牌点名恐慌的通用风控自检流程。</p>
+  </section>
+  <ArticleDirectoryList articles={articles} />
+</BaseLayout>

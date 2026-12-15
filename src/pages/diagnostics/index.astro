@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDirectoryList from '../../components/ArticleDirectoryList.astro';
+import { getArticlesByRoutePrefix } from '../../lib/data';
+
+const articles = getArticlesByRoutePrefix('/diagnostics');
+---
+<BaseLayout
+  title="传输协议机制与症状导向排障卡片（26篇） | 梯子推荐2027"
+  description="涵括 IEPL/IPLC/BGP 与 Reality/QUIC 原理剖析，及 19 篇“报错现象 → 3 步定位 → 根因恢复”高密度故障排障卡片。"
+  canonicalPath="/diagnostics/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题百科', href: '/topics/' }, { label: '协议与排障' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">传输协议机制与症状导向排障卡片（{articles.length} 篇）</h1>
+    <p class="tj-lead">涵盖 7 篇线路与协议机制课，以及 19 篇直击 TUN 断网、更新失败 404/SSL、系统升级失联与 OpenWrt IPv6 冲突的三分钟排障卡。</p>
+  </section>
+  <ArticleDirectoryList articles={articles} />
+</BaseLayout>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProviders } from '../../lib/data';
+import type { Provider } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  return getProviders().map((p) => ({
+    params: { brandId: p.brandId },
+    props: { provider: p }
+  }));
+}
+
+interface Props {
+  provider: Provider;
+}
+
+const { provider } = Astro.props;
+const isAffPaused = provider.affiliateStatus === 'temporarily_paused_tls_error';
+---
+<BaseLayout
+  title={`前往 ${provider.brandName} 合作跳转披露页 | 梯子推荐2027`}
+  description={`即将前往 ${provider.brandName} 商业合作推广入口，站内已完整揭示排序与待核实字段边界。`}
+  canonicalPath={`/go/${provider.brandId}/`}
+  noindex={true}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: provider.brandName, href: `/providers/${provider.brandId}/` },
+    { label: '外链合规跳转披露' }
+  ]}
+>
+  <section class="tj-section" style="max-width:680px;margin-inline:auto;">
+    <div class="tj-card tj-stack">
+      <div class="tj-meta-row">
+        <span class="tj-badge tj-badge-pending">商业推广跳转（AFF）透明披露</span>
+        <span class="tj-badge tj-badge-neutral tj-num">站内排名：第 {provider.rank} 名</span>
+      </div>
+
+      <h1 class="tj-h1" style="margin-top:0.25rem;font-size:1.55rem;">即将前往：{provider.brandName}</h1>
+
+      <div class="tj-disclosure-box" style="margin:0;">
+        本链接为商业推广合作（Affiliate）跳转出口，站内排名顺位与是否收录不因推广合作关系改变。跳转后请优先使用单月小额档位验证当地网络适配与隐私脱敏规则，实际套餐金额、GB 配额、优惠码折扣与退款政策请全部以对方结账页面实时公布为准。
+      </div>
+
+      {isAffPaused && (
+        <div class="tj-warning-box" style="margin:0;" role="alert">
+          <strong>安全暂停说明（已拦截原故障域名跳转）：</strong>
+          <span>2026-12-13 TLS 实测发现原历史记录域名</span>
+          <code class="tj-mono">nasitj.wavenetttt.sbs</code>
+          <span>返回的 HTTPS 证书仅签发给</span>
+          <code class="tj-mono">bigseller888.com</code>
+          <span>（ERR_TLS_CERT_ALTNAME_INVALID）。本站已停止向该故障域名重定向；推广入口暂时暂停，官方链接安全性及推广归因仍待核实。</span>
+        </div>
+      )}
+
+      {provider.couponCode && (
+        <div style="background:var(--tj-bg-canvas);padding:0.75rem 1rem;border-radius:var(--tj-radius-sm);border:1px solid var(--tj-border-hairline);">
+          <span>快照记录优惠码（结算页填写核对）：</span>
+          <strong class="tj-mono" style="margin-left:0.35rem;font-size:1.05rem;">{provider.couponCode}</strong>
+        </div>
+      )}
+
+      <div class="tj-btn-row">
+        {isAffPaused ? (
+          <button
+            type="button"
+            class="tj-btn tj-btn-outline"
+            disabled
+            aria-disabled="true"
+            data-aff-paused="true"
+            style="opacity:0.78;cursor:not-allowed;white-space:normal;text-align:left;line-height:1.4;"
+          >
+            推广入口暂时暂停，官方链接安全性及推广归因仍待核实。
+          </button>
+        ) : (
+          <a
+            class="tj-btn tj-btn-primary"
+            href={provider.affiliateUrl}
+            rel="nofollow sponsored noopener noreferrer"
+            target="_blank"
+          >
+            确认并前往 {provider.brandName} 官网 ↗
+          </a>
+        )}
+        <a class="tj-btn tj-btn-outline" href={`/providers/${provider.brandId}/`}>返回档案核实明细</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

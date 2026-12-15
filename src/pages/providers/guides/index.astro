@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleDirectoryList from '../../../components/ArticleDirectoryList.astro';
+import { getArticlesByRoutePrefix } from '../../../lib/data';
+
+const articles = getArticlesByRoutePrefix('/providers/guides');
+---
+<BaseLayout
+  title="闪跃(#7)及其他19家服务商评测、按量专篇与横评库（57篇） | 梯子推荐2027"
+  description="涵括第7名闪跃普通待遇5篇全6档、其余18家每家双篇剖析、6家一次性不限时流量包保活专篇及10篇竞品二选一对比。"
+  canonicalPath="/providers/guides/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '服务商库', href: '/providers/' }, { label: '服务商评测指南' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">核心服务商深度评测与同档横评指南库（{articles.length} 篇）</h1>
+    <p class="tj-lead">涵盖第 7 名闪跃（普通机场待遇 5 篇，全 6 档完整解析）及第 2–6、第 8–20 名其余 18 家每家定价精算与购买售后核查，加 6 家按量专篇与 10 组对比。</p>
+  </section>
+  <ArticleDirectoryList articles={articles} />
+</BaseLayout>

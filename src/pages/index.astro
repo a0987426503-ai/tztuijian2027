@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroFeaturedProviderCard from '../components/HeroFeaturedProviderCard.astro';
+import { getProviders, getHuanqiuti12Plans, getAllFaqs, getAllDiagrams } from '../lib/data';
+import { PILLAR_METADATA } from '../lib/nav';
+import { renderDiagramSvg } from '../lib/diagrams';
+
+const providers = getProviders();
+const hq = providers[0];
+const hq12 = getHuanqiuti12Plans();
+const topFaqs = getAllFaqs().slice(0, 6);
+const topDiagrams = getAllDiagrams().slice(0, 3);
+const highlightPillars = PILLAR_METADATA.slice(4, 8);
+---
+<BaseLayout
+  title="梯子推荐2027：20家机场核心排名、单GB算价与消费者维权指南"
+  description="2027独立买方选型工作台：涵盖核心20家服务商真实定价与计费周期核查、环球梯(#1)12档动态档案、单GB真实成本核算、流量偷跑审计与退款维权指南。"
+  canonicalPath="/"
+>
+  <section class="tj-section">
+    <div class="tj-hero-grid">
+      <div class="tj-hero-intro">
+        <div>
+          <span class="tj-eyebrow">2027 买方选型与消费维权年鉴</span>
+          <h1 class="tj-h1">先算清真实单GB与周期规则，再决定把钱花在哪家机场</h1>
+          <p class="tj-lead">
+            不编造三网跑分、不虚构解锁率、不隐藏年付陷阱。本站严格锁定核心 20 家机场公开数据快照与待核实口径，专为消费者拆分定价真相、流量审计、防封隔离与售后退款边界。
+          </p>
+        </div>
+
+        <div class="tj-btn-row">
+          <a class="tj-btn tj-btn-primary" href="/rankings/">查看完整 20 家排名</a>
+          <a class="tj-btn tj-btn-outline" href="/calculator/">单 GB 真实成本算价</a>
+          <a class="tj-btn tj-btn-outline" href="/rights/">退款与工单避坑</a>
+        </div>
+
+        <div class="tj-meta-row" style="padding-top:0.65rem;border-top:1px solid var(--tj-border-hairline);">
+          <span class="tj-badge tj-badge-verified">20 家真实建档</span>
+          <span class="tj-badge tj-badge-primary">200 篇独立规划指南</span>
+          <span class="tj-badge tj-badge-neutral">160 问精编 · 24 张图解</span>
+        </div>
+      </div>
+
+      <HeroFeaturedProviderCard provider={hq} tiers12={hq12} />
+    </div>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-section-head">
+      <div>
+        <h2 class="tj-section-title">2027 核心 20 家机场简明对照总表</h2>
+        <p class="tj-section-desc">严格保持既定 1–20 顺位：第 1 名环球梯为主推；第 7 名闪跃与其余 18 家均为普通服务商平等陈列。</p>
+      </div>
+      <a class="tj-btn tj-btn-outline" href="/rankings/">完整筛选与横评 →</a>
+    </div>
+
+    <div class="tj-filter-bar" role="group" aria-label="快捷筛选">
+      <button type="button" class="tj-pill is-active" data-home-filter="all" aria-pressed="true">全部 20 家</button>
+      <button type="button" class="tj-pill" data-home-filter="budget20" aria-pressed="false">月付门槛 ≤¥20</button>
+      <button type="button" class="tj-pill" data-home-filter="payg" aria-pressed="false">含不限时按量包</button>
+      <button type="button" class="tj-pill" data-home-filter="coupon" aria-pressed="false">带优惠码</button>
+    </div>
+
+    <div class="tj-table-wrap">
+      <table class="tj-table" id="tj-home-ranking-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>服务商名称</th>
+            <th>线路 / 协议</th>
+            <th>月付起步</th>
+            <th>周期与按量特征</th>
+            <th>优惠码</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {providers.map((p) => {
+            const hasPayg = p.plans.some((pl) => pl.dataPeriod === 'lifetime_quota');
+            const hasAnnualTotal = p.plans.some((pl) => pl.dataPeriod === 'annual_total');
+            const isHeroFeatured = p.brandId === 'huanqiuti' && p.rank === 1;
+            return (
+              <tr
+                class={isHeroFeatured ? 'tj-row-featured' : undefined}
+                data-budget={p.minMonthlyPrice <= 20 ? '1' : '0'}
+                data-payg={hasPayg ? '1' : '0'}
+                data-coupon={p.couponCode ? '1' : '0'}
+              >
+                <td class="tj-num">
+                  <strong>#{p.rank}</strong>
+                  {isHeroFeatured && <span class="tj-badge tj-badge-featured" style="margin-left:0.35rem;background:var(--tj-accent-featured-soft);color:var(--tj-accent-featured);">主推</span>}
+                </td>
+                <td>
+                  <a href={`/providers/${p.brandId}/`} style="font-weight:600;color:var(--tj-ink-primary);">
+                    {p.brandName}
+                  </a>
+                  {p.englishName && <span style="font-size:0.78rem;color:var(--tj-ink-muted);margin-left:0.25rem;">{p.englishName}</span>}
+                  {p.affiliateStatus === 'temporarily_paused_tls_error' && <span class="tj-badge tj-badge-pending" style="margin-left:0.35rem;font-size:0.72rem;" title="推广入口暂时暂停，官方链接安全性及推广归因仍待核实。">推广暂停</span>}
+                </td>
+                <td>{p.lineTypeRaw} · {p.protocols.join('/')}</td>
+                <td class="tj-num">¥{p.minMonthlyPrice}</td>
+                <td>
+                  <span>{p.plansCountInCoreSnapshot} 档快照</span>
+                  {hasPayg && <span class="tj-badge tj-badge-primary" style="margin-left:0.35rem;">不限时包</span>}
+                  {hasAnnualTotal && <span class="tj-badge tj-badge-danger" style="margin-left:0.35rem;">含整年总量</span>}
+                </td>
+                <td class="tj-mono">{p.couponCode ? p.couponCode : '无码直购'}</td>
+                <td>
+                  <a href={`/providers/${p.brandId}/`}>详核档案</a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-section-head">
+      <div>
+        <h2 class="tj-section-title">四大消费者实务与差异化专栏</h2>
+        <p class="tj-section-desc">聚焦普通买方最易踩坑、却少有旧博客系统梳理的计量审计、多设备并发、退款风控与垂直场景。</p>
+      </div>
+      <a class="tj-btn tj-btn-outline" href="/topics/">浏览 8 大专栏 200 篇 →</a>
+    </div>
+
+    <div class="tj-grid-4">
+      {highlightPillars.map((pl) => (
+        <article class="tj-card tj-stack">
+          <h3 style="margin:0;font-size:1.05rem;">
+            <a href={pl.path} style="color:var(--tj-ink-primary);">{pl.name}</a>
+          </h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--tj-ink-secondary);">{pl.description}</p>
+          <a href={pl.path} style="margin-top:auto;font-size:0.88rem;font-weight:600;">进入专栏 →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-section-head">
+      <div>
+        <h2 class="tj-section-title">原创机制图解精选（共 24 张）</h2>
+        <p class="tj-section-desc">直出内联 SVG 矢量图解，无阻塞第三方资源。</p>
+      </div>
+      <a class="tj-btn tj-btn-outline" href="/diagrams/">全部 24 张图解 →</a>
+    </div>
+
+    <div class="tj-grid-3">
+      {topDiagrams.map((d) => (
+        <article class="tj-card tj-stack">
+          <div set:html={renderDiagramSvg(d)} />
+          <h3 style="margin:0;font-size:0.98rem;">{d.title}</h3>
+          <p style="margin:0;font-size:0.84rem;color:var(--tj-ink-secondary);">{d.caption}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-section-head">
+      <div>
+        <h2 class="tj-section-title">买前核心问答速查（共 160 问）</h2>
+        <p class="tj-section-desc">独立整理的高密度实际问题直答。</p>
+      </div>
+      <a class="tj-btn tj-btn-outline" href="/faq/">查看全部 160 问 →</a>
+    </div>
+
+    <div class="tj-stack">
+      {topFaqs.map((f) => (
+        <details class="tj-faq-item">
+          <summary>
+            <span>{f.question}</span>
+            <span class="tj-badge tj-badge-neutral">{f.topicGroupLabel}</span>
+          </summary>
+          <p>{f.shortAnswer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('[data-home-filter]');
+      var rows = document.querySelectorAll('#tj-home-ranking-table tbody tr');
+      if (!btns.length || !rows.length) return;
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-home-filter');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          rows.forEach(function (row) {
+            var show = true;
+            if (mode === 'budget20') show = row.getAttribute('data-budget') === '1';
+            if (mode === 'payg') show = row.getAttribute('data-payg') === '1';
+            if (mode === 'coupon') show = row.getAttribute('data-coupon') === '1';
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

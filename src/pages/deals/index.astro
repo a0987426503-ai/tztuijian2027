@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProviders } from '../../lib/data';
+
+const providers = getProviders();
+const withCoupons = providers.filter((p) => Boolean(p.couponCode));
+const noCoupons = providers.filter((p) => !p.couponCode);
+---
+<BaseLayout
+  title="2027 全站机场优惠码与无码直购对照账本 | 梯子推荐2027"
+  description="汇总核心 20 家中 14 家已知快照优惠码（含环球梯 HQ66、闪跃 shanyue、光速云 AMM）与 6 家透明无优惠码服务商提示。"
+  canonicalPath="/deals/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '算价与优惠' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">2027 机场优惠码核销与无优惠码直购台账</h1>
+    <p class="tj-lead">
+      全部优惠码均源自历史公开核验快照（<code>snapshot_recorded</code>），本站严禁编造虚假“全场五折”；所有实时减免幅度与首单条件务必以结算页面显示为准。
+    </p>
+  </section>
+
+  <section class="tj-section">
+    <h2 class="tj-section-title" style="margin-bottom:0.75rem;">一、历史快照收录优惠码的 14 家服务商</h2>
+    <div class="tj-table-wrap">
+      <table class="tj-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>服务商</th>
+            <th>优惠码</th>
+            <th>快照优惠备注</th>
+            <th>核验状态</th>
+            <th>核对与前往</th>
+          </tr>
+        </thead>
+        <tbody>
+          {withCoupons.map((p) => (
+            <tr>
+              <td class="tj-num">#{p.rank}</td>
+              <td><a href={`/providers/${p.brandId}/`} style="font-weight:600;">{p.brandName}</a></td>
+              <td><code class="tj-mono" style="font-weight:700;background:var(--tj-bg-subtle);padding:0.15rem 0.4rem;border-radius:4px;">{p.couponCode}</code></td>
+              <td style="font-size:0.86rem;color:var(--tj-ink-secondary);">{p.couponBenefit ?? '以结算页实时减免为准'}</td>
+              <td><span class="tj-badge tj-badge-neutral">快照已录·待结账实测</span></td>
+              <td><a href={`/go/${p.brandId}/`} rel="nofollow sponsored noopener">直达结算页 ↗</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tj-section">
+    <h2 class="tj-section-title" style="margin-bottom:0.75rem;">二、未配置优惠码的 6 家透明标价服务商（谨防假券欺诈）</h2>
+    <div class="tj-grid-3">
+      {noCoupons.map((p) => (
+        <article class="tj-card tj-stack">
+          <div class="tj-meta-row">
+            <span class="tj-badge tj-badge-neutral tj-num">#{p.rank}</span>
+            <span class="tj-badge tj-badge-verified">无优惠码 · 直接定价</span>
+            {p.affiliateStatus === 'temporarily_paused_tls_error' && (
+              <span class="tj-badge tj-badge-pending">推广入口暂停待核</span>
+            )}
+          </div>
+          <h3 style="margin:0;font-size:1.05rem;"><a href={`/providers/${p.brandId}/`}>{p.brandName}</a></h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--tj-ink-secondary);">
+            官方直接按标价结算，无需额外寻觅折扣券；下单前直接参照 ¥{p.minMonthlyPrice} 起档位并核对其按量不限时条款。
+          </p>
+          {p.affiliateStatus === 'temporarily_paused_tls_error' && (
+            <button type="button" class="tj-btn tj-btn-outline" disabled aria-disabled="true" data-aff-paused="true" style="opacity:0.78;cursor:not-allowed;white-space:normal;text-align:left;line-height:1.35;font-size:0.8rem;">
+              推广入口暂时暂停，官方链接安全性及推广归因仍待核实。
+            </button>
+          )}
+          <a href={`/providers/${p.brandId}/`} style="font-size:0.86rem;font-weight:600;">查看完整价格与售后 →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

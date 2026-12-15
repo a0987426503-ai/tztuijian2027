@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /go/
+Disallow: /search/
+
+Sitemap: https://tizituijian2027.mom/sitemap-index.xml

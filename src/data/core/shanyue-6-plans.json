@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "TASK-01-B",
+  "brandId": "shanyue",
+  "brandName": "闪跃",
+  "englishName": "Shanyue",
+  "fixedRank": 7,
+  "treatmentTier": "standard",
+  "specialFeaturedAllowed": false,
+  "couponCode": "shanyue",
+  "couponSource": "用户TASK 01-B指定 + 2027jichangku.homes / jichangtu2027.top / 2027tiziku.blog coupons.json",
+  "affiliateUrl": "https://pps123.flashleapaff.com/#/?code=bXTk7wDp",
+  "affiliateSource": "用户TASK 01-B指定 + 2027jichangku.homes / jichangtu2027.top / 2027tiziku.blog / tizizhijia2027.click aff-links.json",
+  "historicalEvolutionNotes": [
+    "早期快照（2027tizishangwang.blog、2027kexueshangwang.homes）：闪跃位列第11位，无公开套餐条目，旧AFF为 https://7k7k.flapro.lol/#/?code=bXTk7wDp，无优惠码。",
+    "中期快照（tiziznz2027.mom、tizizhijia2027.click、2027tiziku.blog）：补充4款官方套餐（含「闪跃年付版（高）120GB/月 ¥180」），AFF更新为 https://pps123.flashleapaff.com/#/?code=bXTk7wDp；2027tiziku.blog 将其排名锁为第7并写入优惠码 shanyue。",
+    "最新核定快照（2027jichangku.homes 与 jichangtu2027.top，2026-12-11）：完整更新为以下 6 档套餐（移除原 ¥180 年付高配，新增微光 Mini 5GB、瞬移 Teleport 600GB、跃迁 Warp 1TB 年付）。",
+    "微弱历史差异记录：2027jichangku.homes 将闪动 Flicker 设为 isPrimaryMonthly=true，而 jichangtu2027.top 将微光 Mini 设为 isPrimaryMonthly=true 且部分 plan id 命名略有不同（如 shanyue-mini-5g vs shanyue-monthly-5g）。"
+  ],
+  "plans": [
+    {
+      "planId": "shanyue-mini-5g",
+      "jichangtuPlanId": "shanyue-monthly-5g",
+      "planName": "微光 Mini",
+      "price": 8,
+      "currency": "CNY",
+      "dataGb": 5,
+      "dataDisplay": "5GB/月",
+      "period": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "userProvidedMatch": true,
+      "historicalRecordMatch": true,
+      "evidenceSources": {
+        "userProvided": "TASK 01-B 闪跃六档表格: 微光 Mini / ¥8 / 5GB / 月付",
+        "historicalRecord": [
+          "2027jichangku.homes/src/data/core/plans.json (shanyue-mini-5g, sourceStatus=official_public_specs_2026_12_11, verifiedAt=2026-12-11)",
+          "jichangtu2027.top/src/data/core/plans.json (shanyue-monthly-5g, sourceStatus=user_official_panel_update, verifiedAt=2026-12-11)"
+        ]
+      },
+      "dataClassification": "verified_both_user_and_historical"
+    },
+    {
+      "planId": "shanyue-monthly-150g",
+      "jichangtuPlanId": "shanyue-monthly-150g",
+      "planName": "闪动 Flicker",
+      "price": 24,
+      "currency": "CNY",
+      "dataGb": 150,
+      "dataDisplay": "150GB/月",
+      "period": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "userProvidedMatch": true,
+      "historicalRecordMatch": true,
+      "evidenceSources": {
+        "userProvided": "TASK 01-B 闪跃六档表格: 闪动 Flicker / ¥24 / 150GB / 月付",
+        "historicalRecord": [
+          "2027jichangku.homes/src/data/core/plans.json (shanyue-monthly-150g, sourceStatus=official_public_specs_2026_12_11, verifiedAt=2026-12-11)",
+          "jichangtu2027.top/src/data/core/plans.json (shanyue-monthly-150g, sourceStatus=user_official_panel_update, verifiedAt=2026-12-11)"
+        ]
+      },
+      "dataClassification": "verified_both_user_and_historical"
+    },
+    {
+      "planId": "shanyue-monthly-300g",
+      "jichangtuPlanId": "shanyue-monthly-300g",
+      "planName": "飞跃 Leap",
+      "price": 44,
+      "currency": "CNY",
+      "dataGb": 300,
+      "dataDisplay": "300GB/月",
+      "period": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "userProvidedMatch": true,
+      "historicalRecordMatch": true,
+      "evidenceSources": {
+        "userProvided": "TASK 01-B 闪跃六档表格: 飞跃 Leap / ¥44 / 300GB / 月付",
+        "historicalRecord": [
+          "2027jichangku.homes/src/data/core/plans.json (shanyue-monthly-300g, sourceStatus=official_public_specs_2026_12_11, verifiedAt=2026-12-11)",
+          "jichangtu2027.top/src/data/core/plans.json (shanyue-monthly-300g, sourceStatus=user_official_panel_update, verifiedAt=2026-12-11)"
+        ]
+      },
+      "dataClassification": "verified_both_user_and_historical"
+    },
+    {
+      "planId": "shanyue-teleport-600g",
+      "jichangtuPlanId": "shanyue-monthly-600g",
+      "planName": "瞬移 Teleport",
+      "price": 84,
+      "currency": "CNY",
+      "dataGb": 600,
+      "dataDisplay": "600GB/月",
+      "period": "month",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "月付",
+      "userProvidedMatch": true,
+      "historicalRecordMatch": true,
+      "evidenceSources": {
+        "userProvided": "TASK 01-B 闪跃六档表格: 瞬移 Teleport / ¥84 / 600GB / 月付",
+        "historicalRecord": [
+          "2027jichangku.homes/src/data/core/plans.json (shanyue-teleport-600g, sourceStatus=official_public_specs_2026_12_11, verifiedAt=2026-12-11)",
+          "jichangtu2027.top/src/data/core/plans.json (shanyue-monthly-600g, sourceStatus=user_official_panel_update, verifiedAt=2026-12-11)"
+        ]
+      },
+      "dataClassification": "verified_both_user_and_historical"
+    },
+    {
+      "planId": "shanyue-warp-1tb-year",
+      "jichangtuPlanId": "shanyue-annual-1tb",
+      "planName": "跃迁 Warp",
+      "price": 134,
+      "currency": "CNY",
+      "dataGb": 1024,
+      "dataDisplay": "1TB/年 (1024GB/年总量)",
+      "period": "year",
+      "dataPeriod": "annual_total",
+      "billingCycleDisplay": "年付",
+      "userProvidedMatch": true,
+      "historicalRecordMatch": true,
+      "evidenceSources": {
+        "userProvided": "TASK 01-B 闪跃六档表格: 跃迁 Warp / ¥134 / 1TB / 年付",
+        "historicalRecord": [
+          "2027jichangku.homes/src/data/core/plans.json (shanyue-warp-1tb-year, sourceStatus=official_public_specs_2026_12_11, verifiedAt=2026-12-11)",
+          "jichangtu2027.top/src/data/core/plans.json (shanyue-annual-1tb, sourceStatus=user_official_panel_update, verifiedAt=2026-12-11)"
+        ]
+      },
+      "dataClassification": "verified_both_user_and_historical"
+    },
+    {
+      "planId": "shanyue-annual-60g",
+      "jichangtuPlanId": "shanyue-annual-60g",
+      "planName": "闪跃年付版",
+      "price": 96,
+      "currency": "CNY",
+      "dataGb": 60,
+      "dataDisplay": "60GB/月 (年付按月重置，全年720GB)",
+      "period": "year",
+      "dataPeriod": "monthly_reset",
+      "billingCycleDisplay": "年付",
+      "userProvidedMatch": true,
+      "historicalRecordMatch": true,
+      "evidenceSources": {
+        "userProvided": "TASK 01-B 闪跃六档表格: 闪跃年付版 / ¥96 / 60GB/月 / 年付",
+        "historicalRecord": [
+          "2027jichangku.homes/src/data/core/plans.json (shanyue-annual-60g, sourceStatus=official_public_specs_2026_12_11, verifiedAt=2026-12-11)",
+          "jichangtu2027.top/src/data/core/plans.json (shanyue-annual-60g, sourceStatus=user_official_panel_update, verifiedAt=2026-12-11)"
+        ]
+      },
+      "dataClassification": "verified_both_user_and_historical"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroFeaturedProviderCard from '../../components/HeroFeaturedProviderCard.astro';
+import StandardProviderCard from '../../components/StandardProviderCard.astro';
+import { getProviders, getHuanqiuti12Plans } from '../../lib/data';
+
+const providers = getProviders();
+const hq = providers[0];
+const peers = providers.slice(1);
+const hq12 = getHuanqiuti12Plans();
+---
+<BaseLayout
+  title="2027 核心 20 家机场排名榜：固定顺位与客观参数对照 | 梯子推荐2027"
+  description="严格锁定 2027 核心 20 家机场第 1 至第 20 顺位：第 1 名环球梯唯一主推，第 7 名闪跃与其余 18 家按标准普通陈列，全部价格与待核实字段公开可查。"
+  canonicalPath="/rankings/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '选型榜单' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">2027 核心 20 家机场排名与选型档案榜</h1>
+    <p class="tj-lead">
+      排名顺序严格沿用权威数据结构快照，绝不因商业推广佣金调整名次。环球梯（第 1 名）为全站唯一主推；闪跃（第 7 名）及其余 18 家服务商严格执行平等标准陈列。
+    </p>
+  </section>
+
+  <section class="tj-section">
+    <h2 class="tj-section-title" style="margin-bottom:0.85rem;">第 1 名：全站唯一特殊主推品牌</h2>
+    <HeroFeaturedProviderCard provider={hq} tiers12={hq12} />
+  </section>
+
+  <section class="tj-section">
+    <div class="tj-section-head">
+      <div>
+        <h2 class="tj-section-title">第 2 至第 20 名核心服务商（含第 7 名闪跃平等档案）</h2>
+        <p class="tj-section-desc">按 2 至 20 连续编号呈现；全部保持一致的卡片信息密度与待核实标牌口径。</p>
+      </div>
+    </div>
+
+    <div class="tj-grid-3">
+      {peers.map((p) => (
+        <StandardProviderCard provider={p} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

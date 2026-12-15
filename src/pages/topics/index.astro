@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PILLAR_METADATA } from '../../lib/nav';
+import { getAllArticles, getKeywordStats } from '../../lib/data';
+
+const allArticles = getAllArticles();
+const kwStats = getKeywordStats();
+const clusters = Object.entries(kwStats.statisticsByCluster as Record<string, { totalKeywords: number; assignedKeywords: number; unassignedKeywords: number; landingArticleCount: number }>);
+---
+<BaseLayout
+  title="八大专题专栏与 17 个用户需求聚类全景目录 | 梯子推荐2027"
+  description="浏览全站 200 篇独立规划长文入口、八大消费者选型与维权专栏及 17 个主题聚类精确映射索引。"
+  canonicalPath="/topics/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题百科' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">专题百科与 200 篇全站目录索引</h1>
+    <p class="tj-lead">按买方决策阶段组织的八大独立专栏，全面承接 17 个用户真实需求聚类（全站 648 主承接词零冲突覆盖，未分配 3 词透明留存）。</p>
+  </section>
+
+  <section class="tj-section">
+    <h2 class="tj-section-title" style="margin-bottom:0.85rem;">一、八大一级专栏直达</h2>
+    <div class="tj-grid-2">
+      {PILLAR_METADATA.map((pl) => {
+        const count = allArticles.filter((a) => a.categoryId === pl.categoryId).length;
+        return (
+          <article class="tj-card tj-stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="margin:0;font-size:1.1rem;"><a href={pl.path}>{pl.name}</a></h3>
+              <span class="tj-badge tj-badge-primary tj-num">{count} 篇</span>
+            </div>
+            <p style="margin:0;font-size:0.88rem;color:var(--tj-ink-secondary);">{pl.description}</p>
+            <a href={pl.path} style="font-size:0.88rem;font-weight:600;">查看该专栏全部文章 →</a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="tj-section">
+    <h2 class="tj-section-title" style="margin-bottom:0.85rem;">二、17 个核心用户需求聚类覆盖清单</h2>
+    <div class="tj-table-wrap">
+      <table class="tj-table">
+        <thead>
+          <tr>
+            <th>聚类主题名称</th>
+            <th>总词池</th>
+            <th>已确立主承接</th>
+            <th>正当未分配</th>
+            <th>主承接文章数</th>
+          </tr>
+        </thead>
+        <tbody>
+          {clusters.map(([name, st]) => (
+            <tr>
+              <td><strong>{name}</strong></td>
+              <td class="tj-num">{st.totalKeywords}</td>
+              <td class="tj-num">{st.assignedKeywords}</td>
+              <td class="tj-num">{st.unassignedKeywords}</td>
+              <td class="tj-num">{st.landingArticleCount} 篇</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

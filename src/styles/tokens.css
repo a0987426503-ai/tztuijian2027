@@ -1,0 +1,42 @@
+/* 梯子推荐2027 (tizituijian2027.mom) — 独立设计令牌 (--tj-*) */
+:root {
+  --tj-bg-canvas: #F8F7F4;
+  --tj-bg-surface: #FFFFFF;
+  --tj-bg-subtle: #EFECE6;
+  --tj-bg-header: #16181D;
+
+  --tj-ink-primary: #1B1D21;
+  --tj-ink-secondary: #434852;
+  --tj-ink-muted: #5C6370;
+  --tj-ink-inverse: #F8F7F4;
+
+  --tj-accent-primary: #0E5A6F;
+  --tj-accent-primary-hover: #0A4657;
+  --tj-accent-primary-soft: #E6F2F5;
+
+  /* 仅限 #1 环球梯主推模块与关键警示，严禁用于 #7 闪跃 */
+  --tj-accent-featured: #C25E1A;
+  --tj-accent-featured-soft: #FDF1E8;
+
+  --tj-status-verified-fg: #156F4B;
+  --tj-status-verified-bg: #EBF7F2;
+  --tj-status-pending-fg: #8A4F09;
+  --tj-status-pending-bg: #FEF6E7;
+  --tj-status-danger-fg: #B42318;
+  --tj-status-danger-bg: #FEF2F2;
+  --tj-status-neutral-fg: #475467;
+  --tj-status-neutral-bg: #F2F4F7;
+
+  --tj-border-hairline: #E2DFD7;
+  --tj-border-strong: #C8C3B8;
+
+  --tj-font-sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --tj-font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --tj-radius-sm: 6px;
+  --tj-radius-md: 10px;
+  --tj-radius-lg: 14px;
+  --tj-shadow-card: 0 2px 8px rgba(27, 29, 33, 0.05);
+  --tj-container-max: 1200px;
+  --tj-article-measure: 74ch;
+}

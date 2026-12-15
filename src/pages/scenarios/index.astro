@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDirectoryList from '../../components/ArticleDirectoryList.astro';
+import { getArticlesByRoutePrefix } from '../../lib/data';
+
+const articles = getArticlesByRoutePrefix('/scenarios');
+---
+<BaseLayout
+  title="六大垂直人群场景与合规网络边界专题库（26篇） | 梯子推荐2027"
+  description="独立拆分跨境电商与外贸ERP办公、校园宿舍802.1X、远程开发ZeroTrust、不刷路由客厅主机及5人小团队凭证管理方案。"
+  canonicalPath="/scenarios/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题百科', href: '/topics/' }, { label: '垂直场景' }]}
+>
+  <section class="tj-section">
+    <h1 class="tj-h1">六大垂直人群场景与合规边界专题库（{articles.length} 篇）</h1>
+    <p class="tj-lead">紧扣合规适用红线：覆盖跨境电商店铺隔离、外贸邮件与内网 ERP 共存、高校校园网认证与留学双向适配、远程开发、客厅电视主机及差旅工作室热备。</p>
+  </section>
+  <ArticleDirectoryList articles={articles} />
+</BaseLayout>

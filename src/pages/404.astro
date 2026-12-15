@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="页面未找到 (404) — 全站检索与导航入口 | 梯子推荐2027"
+  description="您访问的页面地址可能存在拼写差异或未收录。请使用本地全站检索框或通过排行榜、服务商目录、FAQ百科与首页入口继续浏览。"
+  canonicalPath="/404/"
+  noindex={true}
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '404 页面未找到' }]}
+>
+  <section class="tj-section" style="max-width:780px;margin-inline:auto;">
+    <div class="tj-card tj-stack">
+      <div class="tj-meta-row">
+        <span class="tj-badge tj-badge-pending tj-num">HTTP 404</span>
+        <span class="tj-badge tj-badge-neutral">路径未找到或已变更</span>
+      </div>
+
+      <h1 class="tj-h1" style="margin-top:0.25rem;">404：未找到您请求的页面</h1>
+      <p style="margin:0;color:var(--tj-ink-secondary);line-height:1.7;">
+        当前访问地址在本站静态目录中不存在。您可以直接输入关键词检索全站 200 篇规划指南、20 家服务商档案、160 条高频问答与 24 张原理图解，或点击下方核心入口快速返回。
+      </p>
+
+      <form action="/search/" method="get" style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:0.25rem;" role="search" aria-label="404 页面站内检索">
+        <label for="tj-404-search" class="tj-sr-only">输入关键词检索全站</label>
+        <input
+          id="tj-404-search"
+          name="q"
+          class="tj-input"
+          type="search"
+          placeholder="输入关键词、品牌名、报错现象或退款政策..."
+          style="flex:1 1 240px;"
+        />
+        <button type="submit" class="tj-btn tj-btn-primary">全站检索</button>
+      </form>
+
+      <div class="tj-grid-2" style="margin-top:0.4rem;">
+        <a class="tj-btn tj-btn-outline" href="/">返回网站首页</a>
+        <a class="tj-btn tj-btn-outline" href="/rankings/">查看 20 家机场排行榜</a>
+        <a class="tj-btn tj-btn-outline" href="/providers/">浏览 20 家服务商目录</a>
+        <a class="tj-btn tj-btn-outline" href="/faq/">查阅 160 问高频 FAQ</a>
+      </div>
+
+      <div class="tj-disclosure-box" style="margin:0;">
+        <strong>透明选型提示：</strong>
+        本站所有排名顺位（第 1 名环球梯唯一主推、第 7 名闪跃及其余 18 家标准陈列）与套餐核查状态均以核心档案页公开内容为准，不设虚假折扣跳转或弹窗广告。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

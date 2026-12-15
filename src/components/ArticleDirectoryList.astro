@@ -1,0 +1,41 @@
+---
+import type { ArticlePlanning } from '../lib/schemas';
+import { getPublishedArticleById } from '../lib/published-articles';
+
+interface Props {
+  articles: ArticlePlanning[];
+  emptyMessage?: string;
+}
+
+const { articles, emptyMessage = '暂无文章' } = Astro.props;
+---
+{articles.length === 0 ? (
+  <p>{emptyMessage}</p>
+) : (
+  <div class="tj-grid-2">
+    {articles.map((a) => {
+      const pub = getPublishedArticleById(a.articleId);
+      return (
+        <article class="tj-card tj-stack">
+          <div class="tj-meta-row">
+            <span class="tj-mono" style="font-size:0.78rem;color:var(--tj-ink-muted);">{a.articleId}</span>
+            {pub ? (
+              <span class="tj-badge tj-badge-verified">已上线长文 · 约 {pub.charCount} 字</span>
+            ) : (
+              <span class="tj-badge tj-badge-neutral">{a.primarySearchIntent}</span>
+            )}
+            <span class="tj-badge tj-badge-primary">主词：{a.primaryKeyword}</span>
+          </div>
+          <h2 style="margin:0;font-size:1.05rem;line-height:1.4;">
+            <a href={a.url} style="color:var(--tj-ink-primary);">{pub ? pub.title : a.title}</a>
+          </h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--tj-ink-secondary);">{pub ? pub.summary : a.userNeed}</p>
+          <div class="tj-meta-row" style="margin-top:auto;padding-top:0.45rem;border-top:1px solid var(--tj-border-hairline);font-size:0.8rem;">
+            <span>{pub ? `预计阅读 ${pub.readingMinutes} 分钟 · 覆盖词数：${a.keywordIds.length}` : `覆盖词数：${a.keywordIds.length}`}</span>
+            <a href={a.url} style="margin-left:auto;font-weight:600;">{pub ? '阅读全文 →' : '查看规划视图 →'}</a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+)}
